@@ -1121,7 +1121,7 @@ var reelT=null;
 function reelLoop(){var n=0,spins=12+Math.floor(Math.random()*6);(function step(){var el=document.getElementById('reel'),nm=document.getElementById('reelnm');if(!el)return;var c=CH[Math.floor(Math.random()*CH.length)];el.innerHTML='<img src=&quot;'+BUST[c.no-1]+'&quot; alt=&quot;&quot; draggable=&quot;false&quot;>';n++;if(n<spins){el.classList.remove('hit');nm.textContent='？？？';reelT=setTimeout(step,60+n*14)}else{el.classList.add('hit');nm.textContent=NM[c.code];reelT=setTimeout(reelLoop,2000)}})()}
 function fv(){var tile=function(c,i){var g=c.code[0]+c.code[1];return '<div class=&quot;bt&quot; style=&quot;--tb:'+GRP[g][0]+';--r:'+(i%2?3:-3)+'deg;--d:-'+(i*.37).toFixed(2)+'s&quot;><img src=&quot;'+BUST[c.no-1]+'&quot; alt=&quot;&quot; draggable=&quot;false&quot;></div>'};
  var L=CH.slice(0,8).map(tile).join(''),Rt=CH.slice(8).map(function(c,i){return tile(c,i+8)}).join('');
- return '<section class=&quot;fv&quot;><div class=&quot;rays&quot; aria-hidden=&quot;true&quot;></div>'+confetti(24)+'<div class=&quot;fgrid2&quot;><div class=&quot;side&quot; aria-hidden=&quot;true&quot;>'+L+'</div><div class=&quot;ctr&quot;><div class=&quot;bdgs&quot;><span class=&quot;bdg&quot;>約60秒</span><span class=&quot;bdg&quot;>14タップ</span><span class=&quot;bdg&quot;>無料</span><span class=&quot;bdg&quot;>登録なし</span></div><h1 class=&quot;fvh&quot;><span class=&quot;nw&quot;>あなたの分身は、</span><br><span class=&quot;nw hb2&quot;>どのトレーナー？</span></h1><div class=&quot;feat&quot; id=&quot;feat&quot; aria-live=&quot;off&quot;>'+featHTML(CH[feat])+'</div><button class=&quot;pill l cta&quot; data-go=&quot;test&quot;>60秒で診断スタート <svg width=&quot;22&quot; height=&quot;22&quot; viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;><path d=&quot;M4 10h12M11 5l5 5-5 5&quot; fill=&quot;none&quot; stroke=&quot;#1f1d2b&quot; stroke-width=&quot;2.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/></svg></button><p class=&quot;fvsub&quot;>究極の二択に、直感でタップするだけ。全力ストレッチの16タイプ診断</p></div><div class=&quot;side&quot; aria-hidden=&quot;true&quot;>'+Rt+'</div></div><div class=&quot;fvstrip&quot; aria-hidden=&quot;true&quot;><div>'+L+Rt+L+Rt+'</div></div></section>'}
+ return '<section class=&quot;fv&quot;><div class=&quot;rays&quot; aria-hidden=&quot;true&quot;></div>'+confetti(24)+'<div class=&quot;fgrid2&quot;><div class=&quot;side&quot; aria-hidden=&quot;true&quot;>'+L+'</div><div class=&quot;ctr&quot;><div class=&quot;bdgs&quot;><span class=&quot;bdg&quot;>約90秒</span><span class=&quot;bdg&quot;>18タップ</span><span class=&quot;bdg&quot;>無料</span><span class=&quot;bdg&quot;>登録なし</span></div><h1 class=&quot;fvh&quot;><span class=&quot;nw&quot;>あなたの分身は、</span><br><span class=&quot;nw hb2&quot;>どのトレーナー？</span></h1><div class=&quot;feat&quot; id=&quot;feat&quot; aria-live=&quot;off&quot;>'+featHTML(CH[feat])+'</div><button class=&quot;pill l cta&quot; data-go=&quot;test&quot;>90秒で診断スタート <svg width=&quot;22&quot; height=&quot;22&quot; viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;><path d=&quot;M4 10h12M11 5l5 5-5 5&quot; fill=&quot;none&quot; stroke=&quot;#1f1d2b&quot; stroke-width=&quot;2.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/></svg></button><p class=&quot;fvsub&quot;>究極の二択に、直感でタップするだけ。全力ストレッチの16タイプ診断</p></div><div class=&quot;side&quot; aria-hidden=&quot;true&quot;>'+Rt+'</div></div><div class=&quot;fvstrip&quot; aria-hidden=&quot;true&quot;><div>'+L+Rt+L+Rt+'</div></div></section>'}
 function startFeat(){
  clearInterval(featTimer);
  clearTimeout(reelT);reelLoop();
@@ -1154,7 +1154,7 @@ function gets(){
   +card(1,'#ffe7b3','<div class=&quot;slot&quot;><div class=&quot;reel&quot; id=&quot;reel&quot;><img src=&quot;'+BUST[0]+'&quot; alt=&quot;&quot; draggable=&quot;false&quot;></div><span class=&quot;stamp&quot;>決定！</span></div><b class=&quot;rn&quot; id=&quot;reelnm&quot;>？？？</b>','あなたの分身フィギュア','16体の中から、あなたにいちばん近い1体が決まります。')
   +card(2,'#efe8ff',rad,'強みがわかる五角形','共感力や観察力など、5つの強みのバランスがひと目でわかります。')
   +card(3,'#d9f6e8','<div class=&quot;fut&quot;>'+fut+'</div>','1年後までの未来ストーリー','入社1週間後から1年後まで。働く毎日を、ひと足先に体験できます。')
-  +'</div><div class=&quot;nextrow&quot; style=&quot;padding:50px 0 0;flex-direction:column;align-items:center;gap:14px&quot;><button class=&quot;pill l cta&quot; data-go=&quot;test&quot;>60秒で診断スタート</button><p class=&quot;sl&quot; style=&quot;margin:0&quot;>診断のあとは、そのまま求人やエントリーへ進めます</p></div></div></section>';
+  +'</div><div class=&quot;nextrow&quot; style=&quot;padding:50px 0 0;flex-direction:column;align-items:center;gap:14px&quot;><button class=&quot;pill l cta&quot; data-go=&quot;test&quot;>90秒で診断スタート</button><p class=&quot;sl&quot; style=&quot;margin:0&quot;>診断のあとは、そのまま求人やエントリーへ進めます</p></div></div></section>';
 }
 function confetti(n){
  var c=['#ffd84a','#f59ac0','#2fcf8a','#4b74f0','#8a5cf0','#ff7a45'],h='';
@@ -1354,7 +1354,7 @@ TYPE_PAGES=true;
 /* ---------- タイプ別ページから来た人 ---------- */
 (function(){try{var q=(parent.location.search||'')+'&amp;'+(parent.location.pathname||'');var m=q.match(/[?&amp;]t=([HC][LF][DS][PA])/i)||q.match(/zenryoku-shindan-([hc][lf][ds][pa])/i);if(m)st.from=m[1].toUpperCase()}catch(e){}})();
 function fromBanner(){if(!st.from||!HC[st.from])return '';var c=st.from,h=HC[c],ch=byCode(c);
- return '<section class=&quot;fb&quot;><div class=&quot;in&quot;><img src=&quot;'+src(ch)+'&quot; alt=&quot;'+esc(h.name)+'&quot;><div><p class=&quot;fb-k&quot;>FRIEND\'S RESULT</p><p class=&quot;fb-t&quot;>友だちは<b>「'+esc(h.name)+'」</b>でした。</p><p class=&quot;fb-s&quot;>あなたはどのキャラ？ 14問・約3分で診断できます。</p><button class=&quot;pill l&quot; data-go=&quot;test&quot;>わたしも診断する</button></div></div></section>'}
+ return '<section class=&quot;fb&quot;><div class=&quot;in&quot;><img src=&quot;'+src(ch)+'&quot; alt=&quot;'+esc(h.name)+'&quot;><div><p class=&quot;fb-k&quot;>FRIEND\'S RESULT</p><p class=&quot;fb-t&quot;>友だちは<b>「'+esc(h.name)+'」</b>でした。</p><p class=&quot;fb-s&quot;>あなたはどのキャラ？ 18問・約3分で診断できます。</p><button class=&quot;pill l&quot; data-go=&quot;test&quot;>わたしも診断する</button></div></div></section>'}
 /* ---------- ここがみんなの職場。 ---------- */
 function world(){return '<section class=&quot;wd&quot;><div class=&quot;in&quot;><p class=&quot;kicker&quot;>WE ARE ZENRYOKU</p><h2>ここが<em>みんなの職場。</em></h2><p class=&quot;sl&quot;>ちがうキャラが、ちがう持ち場で、同じお店をつくっています。あなたの席も、ここにあります。</p><figure class=&quot;wd-f&quot;><img src=&quot;'+WORLD_IMG+'&quot; alt=&quot;16人のキャラクターがひとつのお店で働いている様子のイラスト&quot;></figure></div></section>'}
 scene=function(){return '<div class=&quot;wd&quot; style=&quot;padding:20px 18px 50px&quot;><p class=&quot;sl&quot; style=&quot;position:relative;z-index:2&quot;>ちがうキャラが、ちがう持ち場で、同じお店をつくっています。あなたの席も、ここにあります。</p><figure class=&quot;wd-f&quot;><img src=&quot;'+WORLD_IMG+'&quot; alt=&quot;16人のキャラクターがひとつのお店で働いている様子のイラスト&quot;></figure></div>'};
@@ -1444,7 +1444,7 @@ R.uranai=function(){var c=st.urC||st.code||'';
   +'<label for=&quot;ut&quot;>生まれた時間<span class=&quot;op&quot;> 任意（わかる人だけ。ホロスコープのASCと時柱が出ます）</span></label><input type=&quot;time&quot; id=&quot;ut&quot;>'
   +'<label for=&quot;up&quot;>出身地<span class=&quot;rq&quot;> 必須</span>（生まれた場所の経度で、時間を補正します）</label><select id=&quot;up&quot;>'+opts(PREFS)+'</select>'
   +'<label for=&quot;uc&quot;>あなたのキャラ<span class=&quot;rq&quot;> 必須</span></label><select id=&quot;uc&quot;><option value=&quot;&quot;>選んでください</option>'+CH.map(function(x){return '<option value=&quot;'+x.code+'&quot;'+(x.code===c?' selected':'')+'>'+esc(HC[x.code].name)+'（'+x.code+'）</option>'}).join('')+'</select>'
-  +(c?'':'<p class=&quot;hint&quot;>まだ診断していない人は、<a href=&quot;#&quot; data-go=&quot;test&quot;>先に14問の診断へ</a></p>')
+  +(c?'':'<p class=&quot;hint&quot;>まだ診断していない人は、<a href=&quot;#&quot; data-go=&quot;test&quot;>先に18問の診断へ</a></p>')
   +'<label class=&quot;agree&quot;><input type=&quot;checkbox&quot; id=&quot;uk&quot;><span>結果の分類（星座・干支・キャラ名だけ）が、匿名の「キャラクターデータ」として全力ストレッチで集計・活用されることに同意します<span class=&quot;rq&quot;> 必須</span></span></label>'
   +'<p class=&quot;note&quot;>🔒 生年月日・生まれた時間・名前は送信しません。送るのは「牡羊座」「壬」のような分類だけです。</p><div id=&quot;uer&quot;></div><div class=&quot;nextrow&quot; style=&quot;padding:22px 0 0;justify-content:flex-start&quot;><button class=&quot;pill l&quot; type=&quot;submit&quot;>裏プロフィールを見る</button></div></form></div></div></section>'}
  var r=st.ur,h=HC[c],ch=byCode(c),G=genres(c,r),td=today(c,r),nat=STX[r.ds];
@@ -1502,7 +1502,7 @@ var cardArt0=cardArt;cardArt=function(t,back){if(back)return '<img src=&quot;'+T
 /* 水晶玉：最後に未来の自分が見える */
 var sg0=R.sugo;R.sugo=function(){var h=sg0();if(st.sg&amp;&amp;st.sg.pos>=6){h=h.replace(/<div class=&quot;sg-end&quot;><img src=&quot;([^&quot;]+)&quot; alt=&quot;&quot;>/,function(m,u){return '<p class=&quot;cb-lead&quot;>水晶玉をのぞきこむと……<b>1年後のあなた</b>が見えてきました。</p><div class=&quot;sg-end&quot;><div class=&quot;cb&quot;><div class=&quot;cb-ball&quot;><span class=&quot;cb-mist&quot;></span><span class=&quot;cb-mist m2&quot;></span><img src=&quot;'+u+'&quot; alt=&quot;1年後の自分&quot;><i class=&quot;cb-hl&quot;></i></div><div class=&quot;cb-base&quot;></div>'+[0,1,2,3,4,5].map(function(i){return '<em class=&quot;cb-sp&quot; style=&quot;--i:'+i+'&quot;>✦</em>'}).join('')+'</div>'})}return h};R.scene=R.sugo;R.tarot=R.sugo;
 /* 3つの切り口：だれにうれしい？ */
-var angle0=angle;angle=function(){var a=angle0();var ben='<div class=&quot;bn&quot;><p class=&quot;bn-t&quot;>この3つがわかると、<em>だれに</em>うれしい？</p><div class=&quot;bn-flow&quot;><div class=&quot;bn-src&quot;><b>全力診断</b><small>14問・3分</small></div><span class=&quot;bn-ar&quot;>→</span><div class=&quot;bn-3&quot;><span>立ち位置</span><span>関わり方</span><span>行動特性</span></div><span class=&quot;bn-ar&quot;>→</span><div class=&quot;bn-who&quot;>'
+var angle0=angle;angle=function(){var a=angle0();var ben='<div class=&quot;bn&quot;><p class=&quot;bn-t&quot;>この3つがわかると、<em>だれに</em>うれしい？</p><div class=&quot;bn-flow&quot;><div class=&quot;bn-src&quot;><b>全力診断</b><small>18問・3分</small></div><span class=&quot;bn-ar&quot;>→</span><div class=&quot;bn-3&quot;><span>立ち位置</span><span>関わり方</span><span>行動特性</span></div><span class=&quot;bn-ar&quot;>→</span><div class=&quot;bn-who&quot;>'
  +'<div><svg viewBox=&quot;0 0 48 48&quot;><circle cx=&quot;24&quot; cy=&quot;15&quot; r=&quot;8&quot;/><path d=&quot;M9 44c0-9 7-15 15-15s15 6 15 15&quot;/></svg><p><strong>はたらく人</strong>自分に合う持ち場がわかる／強みを言葉にできる</p></div>'
  +'<div><svg viewBox=&quot;0 0 48 48&quot;><rect x=&quot;8&quot; y=&quot;10&quot; width=&quot;32&quot; height=&quot;30&quot; rx=&quot;3&quot;/><path d=&quot;M8 18h32M16 26h6M16 32h10M28 26l4 4 6-8&quot;/></svg><p><strong>店長・経営者</strong>チームの組み合わせや配置、育成の声かけのヒントに／採用のミスマッチを減らす</p></div>'
  +'<div><svg viewBox=&quot;0 0 48 48&quot;><path d=&quot;M24 41S8 31 8 19c0-6 4-10 9-10 3 0 5 2 7 4 2-2 4-4 7-4 5 0 9 4 9 10 0 12-16 22-16 22z&quot;/></svg><p><strong>お客さま</strong>相性のいい担当と出会いやすく、通い続けやすいお店に</p></div>'
@@ -1687,7 +1687,7 @@ genres=function(c,r){var sg=function(k){return Math.floor(((r.pl[k]%360)+360)%36
  o['秘密']={t:U3.SEC[(mo+su)%12===mo?mo:mo],p:['人生のテーマ：'+U3.NODE[nd]]};
  return o};
 
-/* ===== URA v4：診断14問の「本人の答え」を占いに織りこむ ===== */
+/* ===== URA v4：診断18問の「本人の答え」を占いに織りこむ ===== */
 var genresAstro=genres;
 function ansTxt(i){var a=st.ans&amp;&amp;st.ans[i];if(a!==0&amp;&amp;a!==1)return null;return a?Q[i][2]:Q[i][3]}
 function firstAns(list){for(var k=0;k<list.length;k++){var t=ansTxt(list[k]);if(t)return t}return null}
@@ -1697,7 +1697,7 @@ genres=function(c,r){var o=genresAstro(c,r),add=function(g,list,lead){var t=firs
  add('人間関係',[2,6,8,7],'「＊」を選んだあなた。');
  add('恋愛',[0,4],'「＊」を選んだあなたは、恋でも同じ。');
  add('休み方',[1],'休憩は「＊」派。');
- var g=gapAns();if(g)o['秘密'].p.unshift('14問中ほとんど「'+g.maj+'」派なのに、「'+g.t+'」だけは選んだ。そこが本音。');
+ var g=gapAns();if(g)o['秘密'].p.unshift('18問中ほとんど「'+g.maj+'」派なのに、「'+g.t+'」だけは選んだ。そこが本音。');
 if(ZEN[c]&amp;&amp;o['仕事']&amp;&amp;o['仕事'].p.join('').indexOf('全力ポイント')<0)o['仕事'].p.push('指名が増える全力ポイント：'+ZEN[c].point); return o};
 
 /* ===== HOLO CARD：シェア画像を夢かわホログラムカードに ===== */
@@ -1725,7 +1725,7 @@ makeCard=function(c){var key='h'+c;if(CARD[key])return CARD[key];CARD[key]=(asyn
  x.fillStyle='#4a3a55';x.font='800 24px &quot;Noto Sans JP&quot;,sans-serif';x.fillText('#全力診断  #全力ストレッチ',W/2,1306);
  var blob=await new Promise(function(r){cv.toBlob(r,'image/png')});return {url:cv.toDataURL('image/png'),file:new File([blob],d+'_zenryoku16type.png',{type:'image/png'})}})();return CARD[key]};
 
-/* ===== SUB2：14問化（攻め/守り・数字/イメージの添え字） ===== */
+/* ===== SUB2：18問化（攻め/守り・数字/イメージの添え字） ===== */
 Q.push(['今月の目標、立てるならどっち？','g','「指名を10件ふやす！」伸ばしたい数字を決める','「遅刻ゼロ・ミスゼロ」守りたいことを決める']);
 Q.push(['先輩に教わるコツ、頭に入りやすいのは？','v','「30秒キープを3セット」数字で言ってもらう','「ふわっと包む感じ」たとえで言ってもらう']);
 var SUBX={g:['攻め','守り','「得たいもの」を見ると燃えるタイプ。目標は「ふやす」形で立てると伸びます。','「失いたくないもの」を守るとき力が出るタイプ。目標は「ミスゼロ」形で立てると伸びます。'],v:['数字','イメージ','数字と言葉で考えると整理できるタイプ。教わるときは「何秒・何回」で聞くと早いです。','絵やたとえで考えると覚えられるタイプ。教わるときは見本を見せてもらうと早いです。']};
@@ -1736,6 +1736,29 @@ var res7=R.result;R.result=function(){var h=res7.apply(this,arguments),s=subOf()
  +['g','v'].map(function(k){var x=SUBX[k],i=s[k];return '<div class=&quot;sub2-c&quot;><div class=&quot;sub2-sw&quot;><b class=&quot;'+(i===0?'on':'')+'&quot;>'+x[0]+'</b><b class=&quot;'+(i===1?'on':'')+'&quot;>'+x[1]+'</b></div><p>'+x[2+i]+'</p></div>'}).join('')
  +'</div></div></div></section>';
  var i=h.indexOf('あなたの4つの傾向');if(i<0)return h+blk;var j=h.indexOf('</section>',i);return j<0?h+blk:h.slice(0,j+10)+blk+h.slice(j+10)};
+
+/* ===== おまけ：恋愛4問＋16タイプ風・恋のタイプ・恋愛傾向（2026-12-14／エントリーには送信しない） ===== */
+Q.push([&#x27;【おまけ】好きな人ができたら、まずは？&#x27;,&#x27;la&#x27;,&#x27;自分から話しかけにいく&#x27;,&#x27;相手から来てくれるのを待つ&#x27;]);
+Q.push([&#x27;【おまけ】恋人との連絡、心地いいのは？&#x27;,&#x27;lb&#x27;,&#x27;毎日こまめにやりとりしたい&#x27;,&#x27;用があるときだけでOK&#x27;]);
+Q.push([&#x27;【おまけ】恋人に求めるのは、どっち？&#x27;,&#x27;lc&#x27;,&#x27;ドキドキする刺激&#x27;,&#x27;ほっとする安心感&#x27;]);
+Q.push([&#x27;【おまけ】「好き」を伝えるなら？&#x27;,&#x27;ld&#x27;,&#x27;言葉でまっすぐ伝える&#x27;,&#x27;行動でさりげなく伝える&#x27;]);
+var LVX={la:[&#x27;追いかけ&#x27;,&#x27;待ち&#x27;,&#x27;好きになったら自分から動くタイプ。チャンスを待つより、つかみにいきます。&#x27;,&#x27;相手の気持ちをじっくり見てから動くタイプ。気づけば相手から近づいてきます。&#x27;],lb:[&#x27;いつも一緒&#x27;,&#x27;ほどよい距離&#x27;,&#x27;つながりを感じるほど安心するタイプ。こまめなやりとりで、愛情が育ちます。&#x27;,&#x27;自分の時間も大切にするタイプ。ほどよい距離感が、関係を長続きさせます。&#x27;],lc:[&#x27;ドキドキ&#x27;,&#x27;ほっと&#x27;,&#x27;ときめき重視。新しい場所やサプライズで、恋がぐっと深まります。&#x27;,&#x27;安心重視。いつもの場所、いつもの会話で、愛情がじっくり育ちます。&#x27;],ld:[&#x27;言葉&#x27;,&#x27;行動&#x27;,&#x27;「好き」は言葉でまっすぐ。伝えるほど、関係が深まります。&#x27;,&#x27;愛情は行動で。言葉より、差し入れや気づかいで伝わるタイプ。&#x27;]};
+var LVN={&#x27;0000&#x27;:[&#x27;一直線のときめきハンター&#x27;,&#x27;好きになったら全力ダッシュ。ときめきを見つける天才。&#x27;],&#x27;0001&#x27;:[&#x27;となりで走る冒険家&#x27;,&#x27;新しい場所にふたりで出かけたい、行動派の恋。&#x27;],&#x27;0010&#x27;:[&#x27;まっすぐ素直な子犬&#x27;,&#x27;「好き」が顔に出る正直者。そばにいるだけで相手が笑顔に。&#x27;],&#x27;0011&#x27;:[&#x27;いつも一緒の世話焼きさん&#x27;,&#x27;そばにいるのがいちばん。小さな気づかいで愛を伝えます。&#x27;],&#x27;0100&#x27;:[&#x27;気ままなときめき探検家&#x27;,&#x27;自分の時間も大事。でも好きな人には、自分から言葉で近づきます。&#x27;],&#x27;0101&#x27;:[&#x27;サプライズ仕掛け人&#x27;,&#x27;相手の喜ぶ顔が見たくて、こっそり準備するタイプ。&#x27;],&#x27;0110&#x27;:[&#x27;頼れる包容リーダー&#x27;,&#x27;「大丈夫」のひと言で、相手を安心させる人。&#x27;],&#x27;0111&#x27;:[&#x27;そっと支える守り神&#x27;,&#x27;言葉より行動。ほどよい距離から、相手の毎日を支えています。&#x27;],&#x27;1000&#x27;:[&#x27;待ってる小悪魔&#x27;,&#x27;自分からは動かないのに、なぜか相手が夢中になる人。&#x27;],&#x27;1001&#x27;:[&#x27;ツンデレ子猫&#x27;,&#x27;そっけなく見えて、実はさみしがり。ギャップが最大の武器。&#x27;],&#x27;1010&#x27;:[&#x27;ことばを待つお姫さま&#x27;,&#x27;「好き」と言われるほど輝くタイプ。安心できる人に一途です。&#x27;],&#x27;1011&#x27;:[&#x27;寄りそい上手のうさぎ&#x27;,&#x27;静かにそばにいて、ぬくもりで気持ちを伝える人。&#x27;],&#x27;1100&#x27;:[&#x27;ミステリアスな聞き役&#x27;,&#x27;聞き上手で、心の奥を見せてもらえる人。ときめきは秘めた場所に。&#x27;],&#x27;1101&#x27;:[&#x27;見守り系ロマンチスト&#x27;,&#x27;遠くから見守り、ここぞで心をつかむロマンチスト。&#x27;],&#x27;1110&#x27;:[&#x27;陽だまりの相談相手&#x27;,&#x27;話を聞いて、言葉で包むやさしさの持ち主。&#x27;],&#x27;1111&#x27;:[&#x27;縁の下のやすらぎ係&#x27;,&#x27;そばにいるだけで落ち着く人。長く大切にされる恋をします。&#x27;]};
+var LVTIP={la:[&#x27;ときどき相手のペースも待ってみると、恋がもっと長続きします。&#x27;,&#x27;「好き」のサインを1つだけ先に出すと、ぐっと近づけます。&#x27;],lc:[&#x27;ドキドキのあとに「ほっとする時間」も作ると、相手が安心します。&#x27;,&#x27;たまには小さな冒険を。いつもと違うデートが、新しい一面を見せてくれます。&#x27;]};
+var MBX={E:&#x27;人と話して元気になる&#x27;,I:&#x27;ひとりの時間で元気になる&#x27;,S:&#x27;具体的な事実や数字で考える&#x27;,N:&#x27;イメージやひらめきで考える&#x27;,T:&#x27;理由やすじ道で決める&#x27;,F:&#x27;気持ちや思いやりで決める&#x27;,J:&#x27;計画を立てて進める&#x27;,P:&#x27;その場に合わせて進める&#x27;};
+function lvOf(){var a=st.ans||{},ks=[&#x27;la&#x27;,&#x27;lb&#x27;,&#x27;lc&#x27;,&#x27;ld&#x27;],r=[];for(var k=0;k&lt;4;k++){var i=14+k,v=a[i];if(v!==0&amp;&amp;v!==1)return null;r.push(v?0:1)}return r}
+function mbtiOf(c){var s=subOf();if(!c)return &#x27;&#x27;;return (c[0]===&#x27;H&#x27;?&#x27;E&#x27;:&#x27;I&#x27;)+(s?(s.v===0?&#x27;S&#x27;:&#x27;N&#x27;):&#x27;N&#x27;)+(c[1]===&#x27;L&#x27;?&#x27;T&#x27;:&#x27;F&#x27;)+(c[3]===&#x27;P&#x27;?&#x27;J&#x27;:&#x27;P&#x27;)}
+var res8=R.result;R.result=function(){var h=res8.apply(this,arguments),c=st.code||score().code,lv=lvOf(),mb=mbtiOf(c);
+ var blk=&#x27;&lt;section class=&quot;sec sub2&quot; style=&quot;padding-top:8px&quot;&gt;&lt;div class=&quot;in&quot;&gt;&lt;div class=&quot;sub2-in&quot;&gt;&lt;p class=&quot;kicker&quot;&gt;おまけ｜16タイプ風 × 恋のタイプ&lt;/p&gt;&#x27;
+ +&#x27;&lt;h2&gt;16タイプ風でいうと：&lt;em&gt;&#x27;+mb+&#x27;&lt;/em&gt;&lt;/h2&gt;&lt;div class=&quot;sub2-g&quot;&gt;&#x27;+mb.split(&#x27;&#x27;).map(function(x){return &#x27;&lt;div class=&quot;sub2-c&quot;&gt;&lt;div class=&quot;sub2-sw&quot;&gt;&lt;b class=&quot;on&quot;&gt;&#x27;+x+&#x27;&lt;/b&gt;&lt;/div&gt;&lt;p&gt;&#x27;+MBX[x]+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;
+ +&#x27;&lt;p style=&quot;font-size:12px;opacity:.7;margin-top:6px&quot;&gt;※全力診断の答えから出した、近い4文字タイプです（公式の性格検査ではありません）&lt;/p&gt;&#x27;;
+ if(lv){var key=lv.join(&#x27;&#x27;),nm=LVN[key],ks=[&#x27;la&#x27;,&#x27;lb&#x27;,&#x27;lc&#x27;,&#x27;ld&#x27;];
+  blk+=&#x27;&lt;h2 style=&quot;margin-top:22px&quot;&gt;恋のタイプ：&lt;em&gt;&#x27;+nm[0]+&#x27;&lt;/em&gt;&lt;/h2&gt;&lt;p&gt;&#x27;+nm[1]+&#x27;&lt;/p&gt;&lt;div class=&quot;sub2-g&quot;&gt;&#x27;
+  +ks.map(function(k,j){var x=LVX[k],i=lv[j];return &#x27;&lt;div class=&quot;sub2-c&quot;&gt;&lt;div class=&quot;sub2-sw&quot;&gt;&lt;b class=&quot;&#x27;+(i===0?&#x27;on&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+x[0]+&#x27;&lt;/b&gt;&lt;b class=&quot;&#x27;+(i===1?&#x27;on&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+x[1]+&#x27;&lt;/b&gt;&lt;/div&gt;&lt;p&gt;&#x27;+x[2+i]+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;}).join(&#x27;&#x27;)
+  +&#x27;&lt;/div&gt;&lt;h3 style=&quot;margin-top:18px&quot;&gt;恋愛傾向&lt;/h3&gt;&lt;p&gt;&#x27;+LVX.la[2+lv[0]]+&#x27; &#x27;+LVX.lc[2+lv[2]]+&#x27;&lt;/p&gt;&lt;p&gt;&lt;b&gt;うまくいくコツ：&lt;/b&gt;&#x27;+LVTIP.la[lv[0]]+&#x27; &#x27;+LVTIP.lc[lv[2]]+&#x27;&lt;/p&gt;&#x27;}
+ blk+=&#x27;&lt;p style=&quot;font-size:12px;opacity:.7;margin-top:14px&quot;&gt;※このおまけは、楽しんでもらうためのものです。恋愛の答えはエントリーや採用には使わず、どこにも送信しません。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&#x27;;
+ var i=h.indexOf(&#x27;PLUS 2&#x27;);if(i&lt;0)return h+blk;var j=h.indexOf(&#x27;&lt;/section&gt;&#x27;,i);return j&lt;0?h+blk:h.slice(0,j+10)+blk+h.slice(j+10)};
+var gen8=genres;genres=function(c,r){var o=gen8(c,r),lv=lvOf();if(lv&amp;&amp;o[&#x27;恋愛&#x27;]){var nm=LVN[lv.join(&#x27;&#x27;)];o[&#x27;恋愛&#x27;].p.unshift(&#x27;恋のタイプは「&#x27;+nm[0]+&#x27;」。&#x27;+nm[1])}return o};
 
 /* ===== hc4: 活躍メッセージ・1年後までの未来ストーリー・タロット3枚引き・裏の取扱説明書・毎日の運勢 ===== */
 /* ===== hc4 データ：活躍メッセージ・タロット5テーマ・裏の取扱説明書 ===== */
