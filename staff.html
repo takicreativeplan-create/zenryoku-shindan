@@ -2100,6 +2100,20 @@ var css=document.createElement('style');css.textContent='.zrare{background:linea
 var _r2=render;render=function(){_r2.apply(this,arguments);try{if(st.view==='result'&amp;&amp;st.code){var h=document.querySelector('.rhero');var r=rare(st.code);if(h&amp;&amp;r&amp;&amp;!h.querySelector('.zrare')){var d=document.createElement('p');d.className='zrare';d.innerHTML='💎 '+r.t+'<small>12/15時点・一般の診断113人の集計</small>';var t=h.querySelector('.in')||h;t.insertBefore(d,t.firstChild)}}}catch(x){}};
 var _st=shareText;shareText=function(c){var r=rare(c),s=_st(c);if(!r)return s;return s.replace('でした\n','でした'+(r.p===0?'（全国第1号！）':'（全国で'+r.l+'のレアキャラ）')+'\n')};
 })();
+/* ===== 同じキャラの全国トップトレーナー（12/14 下半期表彰会の出演メンバー） ===== */
+(function(){
+var TT={HLDA:[['サワコ','本部・元全国No.1']],HFDA:[['かのん','恵比寿'],['はるか','恵比寿']],HFSA:[['なつね','表参道'],['さき','麻布十番'],['ゆりか','麻布十番']],CLDP:[['せいら','中目黒'],['ななか','新宿西口・池袋東口']],CLSP:[['りさ','高崎']],CFDP:[['あーさー','学芸大学'],['みなみ','赤坂']],CFDA:[['あゆみ','麻布十番']],CFSP:[['まゆ','神戸三宮'],['こうめ','赤坂']],CFSA:[['ゆん','広島新天地・八丁堀'],['ゆりな','恵比寿'],['ゆめ','浦和'],['のぞみ','麻布十番'],['まい','麻布十番・三軒茶屋']]};
+var css=document.createElement('style');css.textContent='.ztt{max-width:720px;margin:14px auto 0;padding:16px;border-radius:24px;background:linear-gradient(135deg,#fff3c4,#ffe0ef);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);text-align:center}.ztt h4{margin:0;font-size:17px;line-height:1.5}.ztt h4 em{font-style:normal;color:#e0186b}.ztt .zm{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}.ztt .zm span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 14px;font-weight:900;font-size:15px}.ztt .zm small{font-size:11px;font-weight:700;opacity:.7;margin-left:4px}.ztt p{margin:8px 0 0;font-size:12px;opacity:.8}.ztt img{width:56px;height:56px;object-fit:contain;vertical-align:middle}';document.head.appendChild(css);
+var _r3=render;render=function(){_r3.apply(this,arguments);try{
+ if(st.view!=='result'||!st.code||document.querySelector('.ztt'))return;var toc=document.querySelector('.ztoc');if(!toc)return;
+ var c=st.code,m=TT[c],same=true;
+ if(!m){same=false;m=[];Object.keys(TT).forEach(function(k){if(k.slice(0,2)===c.slice(0,2))m=m.concat(TT[k].map(function(x){return [x[0],x[1],k]}))})}
+ var d=document.createElement('div');d.className='ztt';d.setAttribute('data-cv','sec_top_same');
+ if(m.length){d.innerHTML='<h4>🏆 '+(same?'あなたと<em>同じキャラ</em>の<br>全国トップトレーナー':'あなたと<em>同じ組</em>の<br>全国トップトレーナー')+'</h4><div class=&quot;zm&quot;>'+m.map(function(x){return '<span>'+esc(x[0])+'<small>'+esc(x[1])+(x[2]?'・'+esc(NM[x[2]]||''):'')+'</small></span>'}).join('')+'</div><p>2026年 下半期表彰会に出演した、全力ストレッチの売れっ子トレーナーです</p>'}
+ else{d.innerHTML='<h4>🏆 このキャラの全国トップトレーナーは<br><em>まだいません</em></h4><p>あなたが全力ストレッチで、このキャラの第1号トップトレーナーになるかも？</p>'}
+ toc.parentNode.insertBefore(d,toc.nextSibling);try{track('top_same',{type:c,once:1})}catch(x){}try{postH()}catch(x){}
+}catch(x){}};
+})();
 render();track('view',{once:1});
 })();
 </script>
