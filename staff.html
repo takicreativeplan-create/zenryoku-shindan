@@ -1374,8 +1374,8 @@ A:'<path d=&quot;M24 44V4&quot;/><path d=&quot;M24 9h14l4 4-4 4H24M24 22H10l-4 4
 function ico(k){return '<svg viewBox=&quot;0 0 48 48&quot; class=&quot;ax-ic&quot; aria-hidden=&quot;true&quot;>'+IC[k]+'</svg>'}
 var AX4=[
  ['H','C','熱血','クール','現場の空気のつくり方の違い','声と熱量で<br>お店の空気を上げる','落ち着いた空気で<br>安心感をつくる','にぎやかな接客で指名をつかむ人も、静かな安心感で指名をつかむ人もいます。お客さまに合う「空気」がちがうだけで、どちらも全力です。','仲間との関わり方'],
- ['D','S','引っぱる','寄り添う','職場での立ち位置の違い','先頭で旗をふって<br>引っぱる','うしろから支えて<br>回復させる','勇者と僧侶。どちらが欠けても、パーティは前に進めません。','職場での立ち位置'],
  ['L','F','ロジック','フィーリング','判断の決め手の違い','理由や根拠を<br>大事にする','気持ちや直感を<br>大事にする','「なぜ？」から入る人と「わかる」から入る人。お客さまへの寄り添い方にも、この違いが出ます。','仕事中の行動特性'],
+ ['D','S','引っぱる','寄り添う','職場での立ち位置の違い','先頭で旗をふって<br>引っぱる','うしろから支えて<br>回復させる','勇者と僧侶。どちらが欠けても、パーティは前に進めません。','職場での立ち位置'],
  ['P','A','計画','アドリブ','仕事の進め方の違い','前日から流れを<br>組んで進めたい','その場の状態を見て<br>組み立てたい','しおり派とノリ派。両方いるチームほど、予定外の日に強くなります。','仕事中の行動特性']];
 function axes4(){var h='<section class=&quot;ax4&quot; id=&quot;about16&quot;><div class=&quot;in&quot;><p class=&quot;kicker&quot;>16 TYPES</p><h2>全力診断の相性は<br><em>「4つの軸の違い」</em>を知ることが大切</h2><p class=&quot;sl&quot;>全力診断では、タイプだけで相性の良し悪しは決まりません。4つの軸の違いを知ると、職場での関わり方がぐっとラクになります。</p>';
  AX4.forEach(function(a,i){h+='<div class=&quot;ax-c&quot;><div class=&quot;ax-hd&quot;><span class=&quot;ax-n&quot;>'+(i+1)+'</span><p class=&quot;ax-l&quot;><b>'+a[0]+' / '+a[1]+'</b><small>'+a[2]+' / '+a[3]+'</small></p><p class=&quot;ax-w&quot;>'+a[4]+'</p></div><div class=&quot;ax-bd&quot;><div class=&quot;ax-p&quot;>'
@@ -1589,7 +1589,7 @@ var LT={H:'熱血',C:'クール',L:'ロジック',F:'フィーリング',D:'引�
 function ltChips(code){return '<span class=&quot;lt4&quot;>'+DC(code).split('').map(function(x){return '<i><b>'+x+'</b>'+LT[x]+'</i>'}).join('')+'</span>'}
 var tc0=typeCards;typeCards=function(){var h=tc0(),i=0;
  h=h.replace(/<b class=&quot;nm2&quot;>([\s\S]*?)<\/b><\/div>/g,function(m,nm){var c=CH[i++];return '<b class=&quot;nm2&quot;>'+nm+'</b>'+(c?ltChips(c.code):'')+'</div>'});
- var guide='<div class=&quot;in ltg&quot;><p class=&quot;ltg-t&quot;>4文字の読み方</p><div class=&quot;ltg-r&quot;>'+[['H','C','現場の空気のつくり方'],['D','S','職場での立ち位置'],['L','F','判断の決め手'],['P','A','仕事の進め方']].map(function(p,k){return '<div><small>'+(k+1)+'文字目｜'+p[2]+'</small><span><b>'+p[0]+'</b>'+LT[p[0]]+'</span><em>or</em><span><b>'+p[1]+'</b>'+LT[p[1]]+'</span></div>'}).join('')+'</div><a href=&quot;#&quot; class=&quot;ltg-a&quot; data-jump=&quot;about16&quot;>4つの軸をくわしく見る ↓</a></div>';
+ var guide='<div class=&quot;in ltg&quot;><p class=&quot;ltg-t&quot;>4文字の読み方</p><div class=&quot;ltg-r&quot;>'+[['H','C','現場の空気のつくり方'],['L','F','判断の決め手'],['D','S','職場での立ち位置'],['P','A','仕事の進め方']].map(function(p,k){return '<div><small>'+(k+1)+'文字目｜'+p[2]+'</small><span><b>'+p[0]+'</b>'+LT[p[0]]+'</span><em>or</em><span><b>'+p[1]+'</b>'+LT[p[1]]+'</span></div>'}).join('')+'</div><a href=&quot;#&quot; class=&quot;ltg-a&quot; data-jump=&quot;about16&quot;>4つの軸をくわしく見る ↓</a></div>';
  return guide+h};
 function jumpNav(){return '<nav class=&quot;jn&quot; aria-label=&quot;ページ内メニュー&quot;><div class=&quot;in&quot;>'+[['zukan','🧸 16タイプ図鑑'],['about16','🧭 4つの軸'],['uranai','🔮 裏プロフィール'],['jobs16','💰 給与・募集要項']].map(function(x){return x[0]==='uranai'?'<button data-go=&quot;uranai&quot;>'+x[1]+'</button>':'<button data-jump=&quot;'+x[0]+'&quot;>'+x[1]+'</button>'}).join('')+'<button class=&quot;jn-go&quot; data-go=&quot;test&quot;>診断スタート →</button></div></nav>'}
 var oh4=R.home;R.home=function(){var h=oh4();var i=h.indexOf('<section class=&quot;sec types&quot; id=&quot;zukan&quot;');if(i<0)i=h.indexOf('<section class=&quot;ang');return i>-1?h.slice(0,i)+jumpNav()+h.slice(i):h};
@@ -1606,11 +1606,11 @@ P:'<circle cx=&quot;32&quot; cy=&quot;32&quot; r=&quot;30&quot; fill=&quot;#f3ee
 A:'<circle cx=&quot;32&quot; cy=&quot;32&quot; r=&quot;30&quot; fill=&quot;#fff3d6&quot;/><path d=&quot;M36 8L18 36h12l-4 20 20-30H34z&quot; fill=&quot;#ffd84a&quot; stroke=&quot;#1f1d2b&quot; stroke-width=&quot;2.4&quot; stroke-linejoin=&quot;round&quot;/><circle cx=&quot;48&quot; cy=&quot;46&quot; r=&quot;9&quot; fill=&quot;#fff&quot; stroke=&quot;#1f1d2b&quot; stroke-width=&quot;2.4&quot;/><path d=&quot;M48 39l3 7-3 7-3-7z&quot; fill=&quot;#ff5a7a&quot;/><path d=&quot;M12 16l1.2 2.6 2.6 1.2-2.6 1.2L12 23.6l-1.2-2.6-2.6-1.2 2.6-1.2z&quot; fill=&quot;#8a5bd6&quot;/>'};
 ico=function(k){return '<svg viewBox=&quot;0 0 64 64&quot; class=&quot;ax-ic2&quot; aria-hidden=&quot;true&quot;>'+IC2[k]+'</svg>'};
 
-/* 表示順：2文字目と3文字目を入れかえ（H/C・D/S・L/F・P/A） */
-function DC(c){return c&amp;&amp;c.length===4?c[0]+c[2]+c[1]+c[3]:c}
-function swapText(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,re=/\b([HC])([LF])([DS])([PA])\b/g;while(n=w.nextNode()){if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'$1$3$2$4')}re.lastIndex=0}}
+/* 表示順：H/C・L/F・D/S・P/A（判定と同じ順） */
+function DC(c){return c}
+function swapText(root){}
 var ren5=render;render=function(){ren5();try{swapText(document.body)}catch(e){}};
-try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes&amp;&amp;m.addedNodes.forEach(function(x){if(x.nodeType===1)swapText(x);else if(x.nodeType===3&amp;&amp;/\b[HC][LF][DS][PA]\b/.test(x.nodeValue))x.nodeValue=x.nodeValue.replace(/\b([HC])([LF])([DS])([PA])\b/g,'$1$3$2$4')})})}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes&amp;&amp;m.addedNodes.forEach(function(x){if(x.nodeType===1)swapText(x);else if(x.nodeType===3&amp;&amp;/\b[HC][LF][DS][PA]\b/.test(x.nodeValue))x.nodeValue=x.nodeValue})})}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 var send0=send;send=function(parts){try{parts=parts.map(function(p){return Array.isArray(p)&amp;&amp;typeof p[0]==='string'&amp;&amp;/^[HC][LF][DS][PA]$/.test(p[0])?[DC(p[0]),p[1]]:(typeof p==='string'&amp;&amp;/^[HC][LF][DS][PA]$/.test(p)?DC(p):p)})}catch(e){}return send0(parts)};
 
 /* RADARFIX: 0〜1の強みスコアを5段階に変換して表示（小数の羅列と極小グラフを解消） */
@@ -1997,6 +1997,109 @@ doShare=function(sns,c){if(sns!=='insta'&amp;&amp;sns!=='tiktok'&amp;&amp;sns!==
   setTimeout(function(){if(!got){window.removeEventListener('message',on);_ds(sns,c)}},700)})};
 })();
 
+/* ===== シェアしたくなる構造（2026-12-15）：①結果が出た瞬間にシェア ②シェアで相性マップが開く ③友だちに聞きたくなる文面 ===== */
+(function(){
+var MOBS=/iPhone|iPad|Android/i.test(navigator.userAgent),SM=MOBS?'native':'x',SHK='znShared';
+function shared(){try{return localStorage.getItem(SHK)==='1'}catch(e){return !!window.__znsh}}
+function setShared(){try{localStorage.setItem(SHK,'1')}catch(e){}window.__znsh=1;document.querySelectorAll('.zlock').forEach(function(x){x.classList.add('open')});try{postH()}catch(e){}}
+var css=document.createElement('style');css.textContent=''
++'.rv{height:900px}'
++'.rvsh{position:relative;z-index:3;margin-top:22px;text-align:center;opacity:0;transform:translateY(10px);transition:.4s}.rvsh.on{opacity:1;transform:none}'
++'.rvsh p{color:#ffe08a;font-weight:900;margin:0 0 8px;font-size:15px}'
++'.rvsh-main{background:linear-gradient(180deg,#ff4f97,#d81b6a)!important;color:#fff!important;box-shadow:0 6px 0 #8a0640!important;font-size:18px!important}'
++'.rvsh-sub{display:flex;gap:8px;justify-content:center;margin-top:10px}.rvsh-sub button{border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:6px 16px;font-weight:900;font-size:14px;cursor:pointer}'
++'.zshtop{max-width:720px;margin:18px auto 0;padding:14px 16px;border-radius:22px;background:linear-gradient(135deg,#ff4f97,#ff8ac0);color:#fff;text-align:center;box-shadow:0 6px 0 #c2185b}'
++'.zshtop b{display:block;font-size:17px;line-height:1.5}.zshtop small{display:block;font-size:12px;opacity:.95}'
++'.zshtop .zbt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.zshtop button{border:0;border-radius:999px;padding:9px 16px;font-weight:900;font-size:14px;cursor:pointer;background:#fff;color:#d81b6a}'
++'.zlock{position:relative}.zlock:not(.open)>.in{filter:blur(9px);pointer-events:none;max-height:620px;overflow:hidden;user-select:none}'
++'.zlk-ov{position:absolute;left:0;right:0;top:70px;z-index:6;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px}.zlock.open .zlk-ov{display:none}'
++'.zlk-box{background:#fff;border-radius:26px;padding:22px 20px;max-width:460px;box-shadow:0 12px 40px rgba(80,0,40,.25);border:3px solid #ff4f97}'
++'.zlk-box p{margin:0 0 12px;font-weight:900;line-height:1.6}.zlk-box p b{color:#d81b6a;font-size:19px}.zlk-box .zbt{display:flex;flex-direction:column;gap:8px}'
++'.zlk-box button{border:0;border-radius:999px;padding:11px 16px;font-weight:900;font-size:15px;cursor:pointer;background:linear-gradient(180deg,#ff4f97,#d81b6a);color:#fff}.zlk-box button.l2{background:#06c755}';
+document.head.appendChild(css);
+/* ③ 友だちが返事したくなる文面（質問で終わる） */
+shareText=function(c){return '全力診断やってみた！\n私は「'+NM[c]+'」（TYPE '+DC(c)+'）でした\n実は… '+JT[c]+'\n\nあなたは何タイプ？相性も出るから、やって教えて👇'};
+/* ① 結果が出た瞬間（カードがめくれた直後）に、シェアボタン */
+var _rv=reveal;reveal=function(c){_rv(c);var d=document.querySelector('.rv');if(!d)return;var w=document.createElement('div');w.className='rvsh';
+ w.innerHTML='<p>この結果、だれかに見せたくなったら</p><button class=&quot;pill l rvsh-main&quot; data-share=&quot;'+SM+'&quot;>'+(MOBS?'ストーリーズ・SNSにのせる':'Xでシェアする')+'</button><div class=&quot;rvsh-sub&quot;><button data-share=&quot;line&quot;>LINEで送る</button>'+(MOBS?'<button data-share=&quot;x&quot;>X</button>':'')+'</div>';
+ d.insertBefore(w,d.querySelector('.rv-go'));setTimeout(function(){w.classList.add('on')},4200)};
+/* ② 結果ページの一番上にもシェア帯、相性マップはシェアで解放（現役トレーナー用はロックしない） */
+var _rr=R.result;R.result=function(){var h=_rr.apply(this,arguments),c=st.code;if(!c||h.indexOf('id=&quot;pf&quot;')>-1||h.indexOf('id=&quot;sf&quot;')>-1)return h;
+ var lockOn=AUD!=='staff'&amp;&amp;!shared();
+ var top='<div class=&quot;zshtop&quot;><b>結果カードをシェアすると<br>「16タイプとの相性マップ」が開きます🔓</b><small>友だちのタイプを聞いて、相性を見くらべよう</small><div class=&quot;zbt&quot;><button data-share=&quot;'+SM+'&quot;>'+(MOBS?'ストーリーズ・SNS':'X')+'</button><button data-share=&quot;line&quot;>LINE</button>'+(MOBS?'<button data-share=&quot;x&quot;>X</button>':'')+'</div></div>';
+ if(AUD==='staff')top='';
+ h=h.replace('<section class=&quot;sec h5rel&quot; data-cv=&quot;sec_rel&quot;>','<section class=&quot;sec h5rel'+(AUD==='staff'?'':' zlock')+(lockOn?'':' open')+'&quot; data-cv=&quot;sec_rel&quot;><div class=&quot;zlk-ov&quot;><div class=&quot;zlk-box&quot;><p>🔒 あなたと16タイプの相性は<br><b>結果をシェアすると見られます</b></p><div class=&quot;zbt&quot;><button data-share=&quot;'+SM+'&quot;>'+(MOBS?'ストーリーズ・SNSにシェア':'Xでシェア')+'して見る</button><button class=&quot;l2&quot; data-share=&quot;line&quot;>LINEで送って見る</button></div></div></div>');
+ return top+h};
+/* シェアボタンを押したら記録して、相性マップを開く */
+document.addEventListener('click',function(e){var b=e.target.closest&amp;&amp;e.target.closest('[data-share],#sdl');if(!b)return;var s=b.dataset&amp;&amp;b.dataset.share||'save';try{track('share_tap',{sns:s,type:st.code,once:'t'+s})}catch(x){}setTimeout(setShared,1200)},true);
+})();
+
+/* ===== 入口・途中・結果ページの改善（2026-12-16）：①トップで1問目を答えたらスタート ②ページの切れ目で文字が1つずつ判明 ③結果ページにもくじ＋大事なものを上へ ===== */
+(function(){
+var css=document.createElement('style');css.textContent=''
++'.zq1{position:relative;z-index:3;max-width:520px;margin:6px auto 0;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:16px 14px 14px;box-shadow:6px 6px 0 var(--ink);text-align:center}'
++'.zq1 .zk{margin:0 0 6px!important;display:inline-block;font-size:12px;font-weight:900;color:#fff;background:#e0186b;border-radius:999px;padding:2px 12px;margin-bottom:6px}'
++'.zq1 h3{margin:0 0 10px;font-size:19px;line-height:1.45}'
++'.zq1 .zb{display:grid;gap:8px}.zq1 .zb button{border:3px solid var(--ink);border-radius:18px;padding:11px 10px;font-weight:900;font-size:15px;cursor:pointer;background:#ffe14d;color:var(--ink);box-shadow:0 4px 0 var(--ink)}.zq1 .zb button+button{background:#c9b8ff}'
++'.zq1 small{display:block;margin-top:8px;font-size:12px;color:var(--sub)}'
++'.zpr{max-width:520px;margin:12px auto 0;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;position:relative;z-index:3}.zpr span{margin:0!important;background:rgba(255,255,255,.92);border:2px solid var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:900}.zpr em{font-style:normal;color:#e0186b}'
++'.zpb{max-width:720px;margin:18px auto 4px;padding:16px;border-radius:24px;background:linear-gradient(135deg,#2b1d5c,#6a3fd6);color:#fff;text-align:center;box-shadow:0 6px 0 #1f1d2b;animation:zpop .5s}'
++'@keyframes zpop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}'
++'.zpb b{display:block;font-size:18px;line-height:1.5}.zpb p{margin:6px 0 0;font-size:13px;opacity:.95}'
++'.zlt{display:flex;gap:8px;justify-content:center;margin:10px 0 4px}.zlt i{font-style:normal;width:46px;height:56px;border-radius:12px;background:rgba(255,255,255,.15);border:2px dashed rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font:900 28px/1 &quot;Mochiy Pop One&quot;,sans-serif}.zlt i.on{background:#ffe14d;color:#2b1d5c;border:2px solid #fff}'
++'.zsil{display:flex;gap:6px;justify-content:center;margin-top:8px}.zsil img{width:58px;height:58px;object-fit:contain;filter:brightness(0) invert(1);opacity:.85}'
++'.ztoc{max-width:720px;margin:14px auto 0;padding:14px;border-radius:24px;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}'
++'.ztoc p{margin:0 0 10px;text-align:center;font-weight:900}.ztoc div{display:grid;grid-template-columns:1fr 1fr;gap:8px}'
++'.ztoc button{border:2.5px solid var(--ink);border-radius:16px;padding:10px 6px;background:#fffaf0;font-weight:900;font-size:13px;line-height:1.4;cursor:pointer;text-align:center}.ztoc button span{display:block;font-size:22px}.ztoc button.hot{background:#ffe3ef}'
++'.zfold{position:relative;max-height:1500px;overflow:hidden}.zfold:after{content:&quot;&quot;;position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(rgba(255,250,240,0),var(--cream) 85%)}'
++'.zmore{display:block;margin:-60px auto 30px;position:relative;z-index:2;border:3px solid var(--ink);border-radius:999px;background:#fff;padding:10px 26px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 var(--ink)}';
+document.head.appendChild(css);
+function axL(k){var s=0,n=0;Q.forEach(function(q,i){if(q[1]===k&amp;&amp;st.ans[i]!=null){s+=st.ans[i];n++}});if(!n)return '';var a=AX.filter(function(x){return x.k===k})[0];return s/n>=.5?a.a:a.b}
+function axN(k,l){var a=AX.filter(function(x){return x.k===k})[0];return l===a.a?a.la:a.lb}
+function pageBanner(){var pg=st.pg,e=axL('e'),t=axL('t'),r=axL('r'),p=axL('p'),left=Q.length-Object.keys(st.ans).length;
+ var tiles=function(arr){return '<div class=&quot;zlt&quot;>'+arr.map(function(x){return '<i class=&quot;'+(x?'on':'')+'&quot;>'+(x||'?')+'</i>'}).join('')+'</div>'};
+ if(pg===1)return '<div class=&quot;zpb&quot;>'+tiles([e,'','',''])+'<b>1文字目が決まりました！「'+e+'＝'+axN('e',e)+'」</b><p>このページで2文字目が決まると、あなたの「組」がわかります。</p></div>';
+ if(pg===2){var g=GN[e+t]||'';var mem=CH.filter(function(c){return c.code[0]===e&amp;&amp;c.code.indexOf(t)>0}).slice(0,4);
+  return '<div class=&quot;zpb&quot;>'+tiles([e,t,'',''])+'<b>あなたは「'+g+'」！</b><p>この4人のうち、だれになる？ あと'+left+'問で発表です。</p><div class=&quot;zsil&quot;>'+mem.map(function(c){return '<img src=&quot;'+src(c)+'&quot; alt=&quot;&quot;>'}).join('')+'</div></div>'}
+ if(pg===3)return '<div class=&quot;zpb&quot;>'+tiles([e,t,r,p])+'<b>4文字そろいました！</b><p>キャラの名前は、結果カードで発表。あと'+left+'問で、カードと「おまけの恋のタイプ」も出ます。</p></div>';
+ if(pg>=4)return '<div class=&quot;zpb&quot;><b>🎴 ラスト'+left+'問！</b><p>答えたら、あなたのキャラカードがめくれます。</p></div>';
+ return ''}
+var _rd=render;render=function(){_rd.apply(this,arguments);try{after()}catch(x){}};
+function after(){
+ if(st.view==='home'){var fv=document.querySelector('.fv');if(fv&amp;&amp;!fv.querySelector('.zq1')){var btn=[...fv.querySelectorAll('button,a')].filter(function(b){return /診断スタート/.test(b.textContent)})[0];
+  var q=Q[0],w=document.createElement('div');w.innerHTML='<div class=&quot;zq1&quot;><span class=&quot;zk&quot;>Q1 / 18　タップでスタート</span><h3>'+esc(q[0])+'</h3><div class=&quot;zb&quot;><button data-zq1=&quot;1&quot;>'+esc(q[2])+'</button><button data-zq1=&quot;0&quot;>'+esc(q[3])+'</button></div><small>約90秒・無料・登録なし。名前もメールも不要です</small></div><div class=&quot;zpr&quot;><span>キャラ判明 <em>113人</em>突破</span><span>いちばん多い：<em>保健室のセンセイ</em></span><span>熱血ブレーン組は<em>たった4%</em></span><span><em>アツアツ実況アナ</em>はまだ0人</span></div>';
+  if(btn){btn.style.display='none';btn.parentNode.insertBefore(w,btn)}else fv.appendChild(w);try{postH()}catch(x){}}}
+ if(st.view==='test'&amp;&amp;st.pg>0){var f=document.getElementById('q'+(st.pg*4));if(f&amp;&amp;!document.querySelector('.zpb')){var d=document.createElement('div');d.innerHTML=pageBanner();if(d.firstChild)f.parentNode.insertBefore(d.firstChild,f);try{postH()}catch(x){}}}
+ if(st.view==='result'&amp;&amp;st.code&amp;&amp;!document.getElementById('pf')&amp;&amp;!document.getElementById('sf')){var hero=document.querySelector('.rhero');if(!hero||document.querySelector('.ztoc'))return;
+  var rel=document.querySelector('.h5rel'),tri=document.querySelector('.h5tri'),cta=document.querySelector('.h5cta'),love=[...document.querySelectorAll('section.sub2')].filter(function(x){return /恋のタイプ/.test(x.textContent)})[0],msg=document.querySelector('section.yt'),big=[...document.querySelectorAll('section.sec')].filter(function(x){return /あなたの4つの傾向/.test(x.textContent)&amp;&amp;x.offsetHeight>3000})[0];
+  var anchor=hero;[rel,tri,cta,love].forEach(function(x){if(x){anchor.parentNode.insertBefore(x,anchor.nextSibling);anchor=x}});
+  if(big){big.classList.add('zfold');var mb=document.createElement('button');mb.className='zmore';mb.textContent='くわしい解説をぜんぶ読む ▼';mb.setAttribute('data-zmore','1');big.parentNode.insertBefore(mb,big.nextSibling)}
+  var items=[[rel,'💞','16タイプとの<br>相性マップ',1],[tri,'🔮','タロット<br>3枚引き',0],[love,'💘','おまけ：<br>恋のタイプ',0],[msg,'💌','あなたへの<br>メッセージ',0],[big,'📊','4つの傾向<br>くわしい解説',0],[cta,'🏃','あなたが<br>輝ける職場',1]].filter(function(x){return x[0]});
+  items.forEach(function(x,i){x[0].setAttribute('data-ztoc',i)});
+  var toc=document.createElement('div');toc.className='ztoc';toc.innerHTML='<p>👇 あなたの結果は、あと'+items.length+'つ</p><div>'+items.map(function(x,i){return '<button data-zgo=&quot;'+i+'&quot; class=&quot;'+(x[3]?'hot':'')+'&quot;><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('')+'</div>';
+  hero.parentNode.insertBefore(toc,hero.nextSibling);try{postH()}catch(x){}}
+}
+document.addEventListener('click',function(e){var b=e.target.closest&amp;&amp;e.target.closest('[data-zq1],[data-zgo],[data-zmore]');if(!b)return;e.preventDefault();e.stopPropagation();
+ if(b.dataset.zq1!=null){st.ans[0]=b.dataset.zq1==='1'?.75:.25;try{track('start',{once:1});track('home_q1',{once:1})}catch(x){}go('test');
+  setTimeout(function(){var box=document.getElementById('q0');if(box){box.classList.add('done');box.querySelectorAll('.pk').forEach(function(d){var on=+d.dataset.v===st.ans[0];d.classList.toggle('on',on);d.setAttribute('aria-checked',on)});var n=Object.keys(st.ans).length,bi=document.querySelector('.prog .bar i'),sp=document.querySelector('.prog span');if(bi)bi.style.width=(n/Q.length*100)+'%';if(sp)sp.textContent=n+' / '+Q.length;var nx=document.getElementById('q1');if(nx)nx.scrollIntoView({behavior:'smooth',block:'center'})}},120);return}
+ if(b.dataset.zgo!=null){var t=document.querySelector('[data-ztoc=&quot;'+b.dataset.zgo+'&quot;]');try{track('toc',{type:st.code,once:'z'+b.dataset.zgo})}catch(x){}if(t){t.scrollIntoView({behavior:'smooth',block:'start'});try{window.top.postMessage({cubeTop:1},'*')}catch(x){}}return}
+ if(b.dataset.zmore){var f=document.querySelector('.zfold');if(f)f.classList.remove('zfold');b.remove();try{postH()}catch(x){}}
+},true);
+/* ページが全部答えられたら、自動で次のページへ */
+document.addEventListener('click',function(e){var b=e.target.closest&amp;&amp;e.target.closest('[data-q]');if(!b||st.view!=='test')return;var pg=st.pg;
+ setTimeout(function(){if(st.view!=='test'||st.pg!==pg)return;var from=pg*4,ok=[0,1,2,3].filter(function(k){return from+k<Q.length}).every(function(k){return st.ans[from+k]!=null});var nb=document.querySelector('[data-pg=&quot;1&quot;]');if(ok&amp;&amp;nb&amp;&amp;!nb.disabled)nb.click()},750)});
+})();
+
+/* ===== レア度バッジ（12/15時点の一般の結果113人から） ===== */
+(function(){
+var RC={CFSP:18,CFDA:17,CFSA:17,HFDA:12,HFSA:8,CFDP:8,CLDP:7,HFDP:7,CLSP:5,CLSA:5,HFSP:3,HLSP:2,CLDA:2,HLDP:2,HLDA:1,HLSA:0},RT=113;
+function rare(c){var n=RC[c];if(n==null)return null;var p=Math.round(n/RT*100);var rk=Object.keys(RC).sort(function(a,b){return RC[a]-RC[b]}).indexOf(c)+1;
+ if(n===0)return {t:'まだ診断した人0人！あなたが全国第1号',l:'第1号',p:0,rk:16};
+ return {t:(p<=3?'超レア！':p<=6?'レア！':'')+'全国で'+(p<1?'1%未満':p+'%')+'のキャラ（レア度 16キャラ中'+rk+'位）',l:p+'%',p:p,rk:rk}}
+var css=document.createElement('style');css.textContent='.zrare{background:linear-gradient(90deg,#ffe14d,#ffb84d)!important;position:relative;z-index:3;display:block;width:max-content;max-width:92%;margin:0 auto 10px;background:linear-gradient(90deg,#ffe14d,#ffb84d);border:2.5px solid var(--ink);border-radius:999px;padding:5px 16px;font-weight:900;font-size:14px;box-shadow:0 3px 0 var(--ink);text-align:center}.zrare small{display:block;font-size:10px;font-weight:700;opacity:.8}';document.head.appendChild(css);
+var _r2=render;render=function(){_r2.apply(this,arguments);try{if(st.view==='result'&amp;&amp;st.code){var h=document.querySelector('.rhero');var r=rare(st.code);if(h&amp;&amp;r&amp;&amp;!h.querySelector('.zrare')){var d=document.createElement('p');d.className='zrare';d.innerHTML='💎 '+r.t+'<small>12/15時点・一般の診断113人の集計</small>';var t=h.querySelector('.in')||h;t.insertBefore(d,t.firstChild)}}}catch(x){}};
+var _st=shareText;shareText=function(c){var r=rare(c),s=_st(c);if(!r)return s;return s.replace('でした\n','でした'+(r.p===0?'（全国第1号！）':'（全国で'+r.l+'のレアキャラ）')+'\n')};
+})();
 render();track('view',{once:1});
 })();
 </script>
