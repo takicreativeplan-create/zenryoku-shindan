@@ -2017,18 +2017,30 @@ var css=document.createElement('style');css.textContent=''
 +'.zlk-box p{margin:0 0 12px;font-weight:900;line-height:1.6}.zlk-box p b{color:#d81b6a;font-size:19px}.zlk-box .zbt{display:flex;flex-direction:column;gap:8px}'
 +'.zlk-box button{border:0;border-radius:999px;padding:11px 16px;font-weight:900;font-size:15px;cursor:pointer;background:linear-gradient(180deg,#ff4f97,#d81b6a);color:#fff}.zlk-box button.l2{background:#06c755}';
 document.head.appendChild(css);
+
+function snsRow(cls){return '<div class=&quot;zsns '+(cls||'')+'&quot;>'
+ +'<button class=&quot;ig&quot; data-share=&quot;insta&quot;>Instagram</button>'
+ +'<button class=&quot;tt&quot; data-share=&quot;tiktok&quot;>TikTok</button>'
+ +'<button class=&quot;ln&quot; data-share=&quot;line&quot;>LINE</button>'
+ +'<button class=&quot;xx&quot; data-share=&quot;x&quot;>X</button>'
+ +'<button class=&quot;th&quot; data-share=&quot;threads&quot;>Threads</button>'
+ +'<button class=&quot;fb&quot; data-share=&quot;fb&quot;>Facebook</button>'
+ +'<button class=&quot;sv&quot; data-zsave=&quot;1&quot;>画像を保存</button>'
+ +(MOBS?'<button class=&quot;nt&quot; data-share=&quot;native&quot;>その他</button>':'')+'</div>'}
+var css2=document.createElement('style');css2.textContent='.zsns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.zsns button{border:0!important;border-radius:12px!important;padding:9px 2px!important;font-weight:900;font-size:12px!important;color:#fff!important;width:auto!important;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25);white-space:nowrap}.zsns .ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important}.zsns .tt{background:#111!important}.zsns .ln{background:#06c755!important}.zsns .xx{background:#000!important}.zsns .th{background:#222!important}.zsns .fb{background:#1877f2!important}.zsns .sv{background:#fff!important;color:#d81b6a!important;border:2px solid #d81b6a!important}.zsns .nt{background:#8a8a9a!important}.rvsh .zsns{max-width:340px;margin:10px auto 0}';document.head.appendChild(css2);
+document.addEventListener('click',function(e){var b=e.target.closest&amp;&amp;e.target.closest('[data-zsave]');if(!b)return;e.preventDefault();var a=document.getElementById('sdl');try{track('share_tap',{sns:'save',type:st.code,once:'tsave'})}catch(x){}if(a)a.click();setTimeout(setShared,1200)},true);
 /* ③ 友だちが返事したくなる文面（質問で終わる） */
 shareText=function(c){return '全力診断やってみた！\n私は「'+NM[c]+'」（TYPE '+DC(c)+'）でした\n実は… '+JT[c]+'\n\nあなたは何タイプ？相性も出るから、やって教えて👇'};
 /* ① 結果が出た瞬間（カードがめくれた直後）に、シェアボタン */
 var _rv=reveal;reveal=function(c){_rv(c);var d=document.querySelector('.rv');if(!d)return;var w=document.createElement('div');w.className='rvsh';
- w.innerHTML='<p>この結果、だれかに見せたくなったら</p><button class=&quot;pill l rvsh-main&quot; data-share=&quot;'+SM+'&quot;>'+(MOBS?'ストーリーズ・SNSにのせる':'Xでシェアする')+'</button><div class=&quot;rvsh-sub&quot;><button data-share=&quot;line&quot;>LINEで送る</button>'+(MOBS?'<button data-share=&quot;x&quot;>X</button>':'')+'</div>';
+ w.innerHTML='<p>この結果、だれかに見せたくなったら👇</p>'+snsRow();
  d.insertBefore(w,d.querySelector('.rv-go'));setTimeout(function(){w.classList.add('on')},4200)};
 /* ② 結果ページの一番上にもシェア帯、相性マップはシェアで解放（現役トレーナー用はロックしない） */
 var _rr=R.result;R.result=function(){var h=_rr.apply(this,arguments),c=st.code;if(!c||h.indexOf('id=&quot;pf&quot;')>-1||h.indexOf('id=&quot;sf&quot;')>-1)return h;
  var lockOn=AUD!=='staff'&amp;&amp;!shared();
- var top='<div class=&quot;zshtop&quot;><b>結果カードをシェアすると<br>「16タイプとの相性マップ」が開きます🔓</b><small>友だちのタイプを聞いて、相性を見くらべよう</small><div class=&quot;zbt&quot;><button data-share=&quot;'+SM+'&quot;>'+(MOBS?'ストーリーズ・SNS':'X')+'</button><button data-share=&quot;line&quot;>LINE</button>'+(MOBS?'<button data-share=&quot;x&quot;>X</button>':'')+'</div></div>';
+ var top='<div class=&quot;zshtop&quot;><b>結果カードをシェアすると<br>「16タイプとの相性マップ」が開きます🔓</b><small>友だちのタイプを聞いて、相性を見くらべよう</small>'+snsRow()+'</div>';
  if(AUD==='staff')top='';
- h=h.replace('<section class=&quot;sec h5rel&quot; data-cv=&quot;sec_rel&quot;>','<section class=&quot;sec h5rel'+(AUD==='staff'?'':' zlock')+(lockOn?'':' open')+'&quot; data-cv=&quot;sec_rel&quot;><div class=&quot;zlk-ov&quot;><div class=&quot;zlk-box&quot;><p>🔒 あなたと16タイプの相性は<br><b>結果をシェアすると見られます</b></p><div class=&quot;zbt&quot;><button data-share=&quot;'+SM+'&quot;>'+(MOBS?'ストーリーズ・SNSにシェア':'Xでシェア')+'して見る</button><button class=&quot;l2&quot; data-share=&quot;line&quot;>LINEで送って見る</button></div></div></div>');
+ h=h.replace('<section class=&quot;sec h5rel&quot; data-cv=&quot;sec_rel&quot;>','<section class=&quot;sec h5rel'+(AUD==='staff'?'':' zlock')+(lockOn?'':' open')+'&quot; data-cv=&quot;sec_rel&quot;><div class=&quot;zlk-ov&quot;><div class=&quot;zlk-box&quot;><p>🔒 あなたと16タイプの相性は<br><b>結果をシェアすると見られます</b></p><p style=&quot;font-size:13px;margin:0&quot;>どれか1つでシェアすると開きます</p>'+snsRow()+'</div></div>');
  return top+h};
 /* シェアボタンを押したら記録して、相性マップを開く */
 document.addEventListener('click',function(e){var b=e.target.closest&amp;&amp;e.target.closest('[data-share],#sdl');if(!b)return;var s=b.dataset&amp;&amp;b.dataset.share||'save';try{track('share_tap',{sns:s,type:st.code,once:'t'+s})}catch(x){}setTimeout(setShared,1200)},true);
