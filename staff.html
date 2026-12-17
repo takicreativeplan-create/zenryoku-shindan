@@ -1095,7 +1095,7 @@ function cardArt(t,back){
  return s+'<g transform=&quot;translate(0 12)&quot;>'+SYM[t.sym]+'</g>'+spark(22,30,4,'#fff')+spark(98,42,3,'#fff')+'<text x=&quot;60&quot; y=&quot;176&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;900&quot; fill=&quot;#fff&quot; font-family=&quot;sans-serif&quot;>'+esc(t.name)+'</text></svg>';
 }
 
-function accBox(r){var a=r.acc,lb=a>=60?'くっきり':a>=35?'はっきり':'バランス',ms=a>=60?'答えにブレが少なく、このタイプの特徴がくっきり出ています。':a>=35?'このタイプの特徴が、はっきり出ています。':'どちらの面も持っている、バランス型の結果です。もう一方のタイプの特徴も、あなたの中にあります。';var ax=[AX[0],AX[2],AX[1],AX[3]].map(function(x){return '<li><span>'+x.la+'／'+x.lb+'</span><em>'+r.clar[x.k]+'%</em></li>'}).join('');return '<div class=&quot;acc&quot;><p class=&quot;acck&quot;>診断の精度（はっきり度）</p><b>'+a+'%<small>'+lb+'</small></b><div class=&quot;bar&quot;><i style=&quot;width:'+Math.max(4,a)+'%&quot;></i></div><p>'+ms+(r.neutral?'「どちらでもない」は'+r.neutral+'問。':'')+'</p><ul>'+ax+'</ul><p class=&quot;accn&quot;>※18問の答えの強さ（とても・やや・どちらでもない）を点数にして、4つの傾向ごとに計算しています。ちょうど半分のときは、いちばん強く答えた問題の向きを優先します。1問で決まるおまけ項目で「どちらでもない」のときは、近い傾向の点数で決めます。</p></div>'}
+function accBox(r){var a=r.acc,lb=a>=60?'くっきり':a>=35?'はっきり':'バランス',ms=a>=60?'答えにブレが少なく、このタイプの特徴がくっきり出ています。':a>=35?'このタイプの特徴が、はっきり出ています。':'どちらの面も持っている、バランス型の結果です。もう一方のタイプの特徴も、あなたの中にあります。';var ax=[AX[0],AX[2],AX[1],AX[3]].map(function(x){return '<li><span>'+x.la+'／'+x.lb+'</span><em>'+r.clar[x.k]+'%</em></li>'}).join('');return '<div class=&quot;acc&quot;><p class=&quot;acck&quot;>診断の精度（はっきり度）</p><b>'+a+'%<small>'+lb+'</small></b><div class=&quot;bar&quot;><i style=&quot;width:'+Math.max(4,a)+'%&quot;></i></div><p>'+ms+(r.neutral?'「どちらでもない」は'+r.neutral+'問。':'')+'</p><ul>'+ax+'</ul><p class=&quot;accn&quot;>※18問の答えの強さ（とても・やや・どちらでもない）を点数にして、4つの傾向ごとに計算しています。ちょうど半分のときは、いちばん強く答えた問題の向きを優先します。1問で決まる項目で「どちらでもない」のときは、近い傾向の点数で決めます。</p></div>'}
 /* ---------- logic ---------- */
 function score(){var sc={},cnt={},dev={};AX.forEach(function(a){sc[a.k]=0;cnt[a.k]=0;dev[a.k]=0});Q.forEach(function(q,i){var v=st.ans[i];if(v!=null&amp;&amp;sc[q[1]]!=null){sc[q[1]]+=v;cnt[q[1]]++;if(Math.abs(v-.5)>Math.abs(dev[q[1]]))dev[q[1]]=v-.5}});var pct={},code='',cl={},nu=0;Q.forEach(function(q,i){if(st.ans[i]===.5)nu++});AX.forEach(function(a){var n=cnt[a.k]||3,p=Math.round(sc[a.k]/n*100);pct[a.k]=p;code+=(p>50||(p===50&amp;&amp;dev[a.k]>=0))?a.a:a.b;cl[a.k]=Math.abs(p-50)*2});return {code:code,pct:pct,clar:cl,acc:Math.round((cl.e+cl.t+cl.r+cl.p)/4),neutral:nu}}
 function stats(p){var e=p.e/100,t=p.t/100,r=p.r/100,q=p.p/100,c=function(v){return Math.max(.2,Math.min(1,v))};return [['共感力',c(.3+.45*(1-t)+.25*(1-r))],['観察力',c(.3+.45*(1-e)+.2*t)],['継続力',c(.35+.45*q+.15*(1-e))],['発信力',c(.3+.5*e+.15*r)],['探究心',c(.3+.45*t+.2*(1-q))]]}
@@ -1741,10 +1741,10 @@ var res7=R.result;R.result=function(){var h=res7.apply(this,arguments),s=subOf()
  var i=h.indexOf('あなたの4つの傾向');if(i<0)return h+blk;var j=h.indexOf('</section>',i);return j<0?h+blk:h.slice(0,j+10)+blk+h.slice(j+10)};
 
 /* ===== おまけ：恋愛4問＋16タイプ風・恋のタイプ・恋愛傾向（2026-12-14／エントリーには送信しない） ===== */
-Q.push(['【おまけ】好きな人ができたら、まずは？','la','自分から話しかけにいく','相手から来てくれるのを待つ']);
-Q.push(['【おまけ】恋人との連絡、心地いいのは？','lb','毎日こまめにやりとりしたい','用があるときだけでOK']);
-Q.push(['【おまけ】恋人に求めるのは、どっち？','lc','ドキドキする刺激','ほっとする安心感']);
-Q.push(['【おまけ】「好き」を伝えるなら？','ld','言葉でまっすぐ伝える','行動でさりげなく伝える']);
+Q.push(['好きな人ができたら、まずは？','la','自分から話しかけにいく','相手から来てくれるのを待つ']);
+Q.push(['恋人との連絡、心地いいのは？','lb','毎日こまめにやりとりしたい','用があるときだけでOK']);
+Q.push(['恋人に求めるのは、どっち？','lc','ドキドキする刺激','ほっとする安心感']);
+Q.push(['「好き」を伝えるなら？','ld','言葉でまっすぐ伝える','行動でさりげなく伝える']);
 var LVX={la:['追いかけ','待ち','好きになったら自分から動くタイプ。チャンスを待つより、つかみにいきます。','相手の気持ちをじっくり見てから動くタイプ。気づけば相手から近づいてきます。'],lb:['いつも一緒','ほどよい距離','つながりを感じるほど安心するタイプ。こまめなやりとりで、愛情が育ちます。','自分の時間も大切にするタイプ。ほどよい距離感が、関係を長続きさせます。'],lc:['ドキドキ','ほっと','ときめき重視。新しい場所やサプライズで、恋がぐっと深まります。','安心重視。いつもの場所、いつもの会話で、愛情がじっくり育ちます。'],ld:['言葉','行動','「好き」は言葉でまっすぐ。伝えるほど、関係が深まります。','愛情は行動で。言葉より、差し入れや気づかいで伝わるタイプ。']};
 var LVN={'0000':['一直線のときめきハンター','好きになったら全力ダッシュ。ときめきを見つける天才。'],'0001':['となりで走る冒険家','新しい場所にふたりで出かけたい、行動派の恋。'],'0010':['まっすぐ素直な子犬','「好き」が顔に出る正直者。そばにいるだけで相手が笑顔に。'],'0011':['いつも一緒の世話焼きさん','そばにいるのがいちばん。小さな気づかいで愛を伝えます。'],'0100':['気ままなときめき探検家','自分の時間も大事。でも好きな人には、自分から言葉で近づきます。'],'0101':['サプライズ仕掛け人','相手の喜ぶ顔が見たくて、こっそり準備するタイプ。'],'0110':['頼れる包容リーダー','「大丈夫」のひと言で、相手を安心させる人。'],'0111':['そっと支える守り神','言葉より行動。ほどよい距離から、相手の毎日を支えています。'],'1000':['待ってる小悪魔','自分からは動かないのに、なぜか相手が夢中になる人。'],'1001':['ツンデレ子猫','そっけなく見えて、実はさみしがり。ギャップが最大の武器。'],'1010':['ことばを待つお姫さま','「好き」と言われるほど輝くタイプ。安心できる人に一途です。'],'1011':['寄りそい上手のうさぎ','静かにそばにいて、ぬくもりで気持ちを伝える人。'],'1100':['ミステリアスな聞き役','聞き上手で、心の奥を見せてもらえる人。ときめきは秘めた場所に。'],'1101':['見守り系ロマンチスト','遠くから見守り、ここぞで心をつかむロマンチスト。'],'1110':['陽だまりの相談相手','話を聞いて、言葉で包むやさしさの持ち主。'],'1111':['縁の下のやすらぎ係','そばにいるだけで落ち着く人。長く大切にされる恋をします。']};
 var LVTIP={la:['ときどき相手のペースも待ってみると、恋がもっと長続きします。','「好き」のサインを1つだけ先に出すと、ぐっと近づけます。'],lc:['ドキドキのあとに「ほっとする時間」も作ると、相手が安心します。','たまには小さな冒険を。いつもと違うデートが、新しい一面を見せてくれます。']};
@@ -1752,14 +1752,14 @@ var MBX={E:'人と話して元気になる',I:'ひとりの時間で元気にな
 function lvOf(){var a=st.ans||{},ks=['la','lb','lc','ld'],r=[];for(var k=0;k<4;k++){var i=14+k,v=a[i];if(v==null)return null;if(v===.5){var cd=score().code,tb=[cd[0]==='H',cd[2]==='S',cd[3]==='A',cd[0]==='H'][k];r.push(tb?0:1)}else r.push(v>.5?0:1)}return r}
 function mbtiOf(c){var s=subOf();if(!c)return '';return (c[0]==='H'?'E':'I')+(s?(s.v===0?'S':'N'):'N')+(c[1]==='L'?'T':'F')+(c[3]==='P'?'J':'P')}
 var res8=R.result;R.result=function(){var h=res8.apply(this,arguments),c=st.code||score().code,lv=lvOf(),mb=mbtiOf(c);
- var blk='<section class=&quot;sec sub2&quot; style=&quot;padding-top:8px&quot;><div class=&quot;in&quot;><div class=&quot;sub2-in&quot;><p class=&quot;kicker&quot;>おまけ｜16タイプ風 × 恋のタイプ</p>'
+ var blk='<section class=&quot;sec sub2&quot; style=&quot;padding-top:8px&quot;><div class=&quot;in&quot;><div class=&quot;sub2-in&quot;><p class=&quot;kicker&quot;>16タイプ風 × 恋のタイプ</p>'
  +'<h2>16タイプ風でいうと：<em>'+mb+'</em></h2><div class=&quot;sub2-g&quot;>'+mb.split('').map(function(x){return '<div class=&quot;sub2-c&quot;><div class=&quot;sub2-sw&quot;><b class=&quot;on&quot;>'+x+'</b></div><p>'+MBX[x]+'</p></div>'}).join('')+'</div>'
  +'<p style=&quot;font-size:12px;opacity:.7;margin-top:6px&quot;>※全力診断の答えから出した、近い4文字タイプです（公式の性格検査ではありません）</p>';
  if(lv){var key=lv.join(''),nm=LVN[key],ks=['la','lb','lc','ld'];
   blk+='<h2 style=&quot;margin-top:22px&quot;>恋のタイプ：<em>'+nm[0]+'</em></h2><p>'+nm[1]+'</p><div class=&quot;sub2-g&quot;>'
   +ks.map(function(k,j){var x=LVX[k],i=lv[j];return '<div class=&quot;sub2-c&quot;><div class=&quot;sub2-sw&quot;><b class=&quot;'+(i===0?'on':'')+'&quot;>'+x[0]+'</b><b class=&quot;'+(i===1?'on':'')+'&quot;>'+x[1]+'</b></div><p>'+x[2+i]+'</p></div>'}).join('')
   +'</div><h3 style=&quot;margin-top:18px&quot;>恋愛傾向</h3><p>'+LVX.la[2+lv[0]]+' '+LVX.lc[2+lv[2]]+'</p><p><b>うまくいくコツ：</b>'+LVTIP.la[lv[0]]+' '+LVTIP.lc[lv[2]]+'</p>'}
- blk+='<p style=&quot;font-size:12px;opacity:.7;margin-top:14px&quot;>※このおまけは、楽しんでもらうためのものです。恋愛の答えはエントリーや採用には使わず、どこにも送信しません。</p></div></div></section>';
+ blk+='<p style=&quot;font-size:12px;opacity:.7;margin-top:14px&quot;>※この恋愛の質問は、楽しんでもらうためのものです。恋愛の答えはエントリーや採用には使わず、どこにも送信しません。</p></div></div></section>';
  var i=h.indexOf('PLUS 2');if(i<0)return h+blk;var j=h.indexOf('</section>',i);return j<0?h+blk:h.slice(0,j+10)+blk+h.slice(j+10)};
 var gen8=genres;genres=function(c,r){var o=gen8(c,r),lv=lvOf();if(lv&amp;&amp;o['恋愛']){var nm=LVN[lv.join('')];o['恋愛'].p.unshift('恋のタイプは「'+nm[0]+'」。'+nm[1])}return o};
 
@@ -2073,8 +2073,8 @@ function pageBanner(){var pg=st.pg,e=axL('e'),t=axL('t'),r=axL('r'),p=axL('p'),l
  if(pg===1)return '<div class=&quot;zpb&quot;>'+tiles([e,'','',''])+'<b>1文字目が決まりました！「'+e+'＝'+axN('e',e)+'」</b><p>このページで2文字目が決まると、あなたの「組」がわかります。</p></div>';
  if(pg===2){var g=GN[e+t]||'';var mem=CH.filter(function(c){return c.code[0]===e&amp;&amp;c.code.indexOf(t)>0}).slice(0,4);
   return '<div class=&quot;zpb&quot;>'+tiles([e,t,'',''])+'<b>あなたは「'+g+'」！</b><p>この4人のうち、だれになる？ あと'+left+'問で発表です。</p><div class=&quot;zsil&quot;>'+mem.map(function(c){return '<img src=&quot;'+src(c)+'&quot; alt=&quot;&quot;>'}).join('')+'</div></div>'}
- if(pg===3)return '<div class=&quot;zpb&quot;>'+tiles([e,t,r,p])+'<b>4文字そろいました！</b><p>キャラの名前は、結果カードで発表。あと'+left+'問で、カードと「おまけの恋のタイプ」も出ます。</p></div>';
- if(pg>=4)return '<div class=&quot;zpb&quot;><b>🎴 ラスト'+left+'問！</b><p>答えたら、あなたのキャラカードがめくれます。</p></div>';
+ if(pg===3)return '<div class=&quot;zpb&quot;>'+tiles([e,t,r,''])+'<b>3文字目が決まりました！「'+r+'＝'+axN('r',r)+'」</b><p>最後の4文字目は、質問がぜんぶ終わったら発表します。あと'+left+'問！</p></div>';
+ if(pg>=4)return '<div class=&quot;zpb&quot;>'+tiles([e,t,r,''])+'<b>🎴 ラスト'+left+'問！</b><p>答え終わると、4文字目が決まって、あなたのキャラがわかります。</p></div>';
  return ''}
 var _rd=render;render=function(){_rd.apply(this,arguments);try{after()}catch(x){}};
 function after(){
@@ -2082,11 +2082,12 @@ function after(){
   var q=Q[0],w=document.createElement('div');w.innerHTML='<div class=&quot;zq1&quot;><span class=&quot;zk&quot;>Q1 / 18　タップでスタート</span><h3>'+esc(q[0])+'</h3><div class=&quot;zb&quot;><button data-zq1=&quot;1&quot;>'+esc(q[2])+'</button><button data-zq1=&quot;0&quot;>'+esc(q[3])+'</button></div><small>約90秒・無料・登録なし。名前もメールも不要です</small></div><div class=&quot;zpr&quot;><span>キャラ判明 <em>113人</em>突破</span><span>いちばん多い：<em>保健室のセンセイ</em></span><span>熱血ブレーン組は<em>たった4%</em></span><span><em>アツアツ実況アナ</em>はまだ0人</span></div>';
   if(btn){btn.style.display='none';btn.parentNode.insertBefore(w,btn)}else fv.appendChild(w);try{postH()}catch(x){}}}
  if(st.view==='test'&amp;&amp;st.pg>0){var f=document.getElementById('q'+(st.pg*4));if(f&amp;&amp;!document.querySelector('.zpb')){var d=document.createElement('div');d.innerHTML=pageBanner();if(d.firstChild)f.parentNode.insertBefore(d.firstChild,f);try{postH()}catch(x){}}}
+ var fm=document.getElementById('pf')||document.getElementById('sf');if(fm&amp;&amp;!document.querySelector('.zpb4')){var e4=axL('e'),t4=axL('t'),r4=axL('r'),p4=axL('p');if(e4&amp;&amp;p4){var d4=document.createElement('div');d4.innerHTML='<div class=&quot;zpb zpb4&quot;><div class=&quot;zlt&quot;>'+[e4,t4,r4,p4].map(function(x){return '<i class=&quot;on&quot;>'+x+'</i>'}).join('')+'</div><b>4文字目が決まりました！「'+p4+'＝'+axN('p',p4)+'」</b><p>あなたの4文字は「'+e4+t4+r4+p4+'」。どのキャラかは、このあと発表です。</p></div>';var sec=fm.closest('section')||fm.parentNode;var tgt=sec.querySelector('.in')||sec;tgt.insertBefore(d4.firstChild,tgt.firstChild);try{postH()}catch(x){}}}
  if(st.view==='result'&amp;&amp;st.code&amp;&amp;!document.getElementById('pf')&amp;&amp;!document.getElementById('sf')){var hero=document.querySelector('.rhero');if(!hero||document.querySelector('.ztoc'))return;
   var rel=document.querySelector('.h5rel'),tri=document.querySelector('.h5tri'),cta=document.querySelector('.h5cta'),love=[...document.querySelectorAll('section.sub2')].filter(function(x){return /恋のタイプ/.test(x.textContent)})[0],msg=document.querySelector('section.yt'),big=[...document.querySelectorAll('section.sec')].filter(function(x){return /あなたの4つの傾向/.test(x.textContent)&amp;&amp;x.offsetHeight>3000})[0];
   var anchor=hero;[rel,tri,cta,love].forEach(function(x){if(x){anchor.parentNode.insertBefore(x,anchor.nextSibling);anchor=x}});
   if(big){big.classList.add('zfold');var mb=document.createElement('button');mb.className='zmore';mb.textContent='くわしい解説をぜんぶ読む ▼';mb.setAttribute('data-zmore','1');big.parentNode.insertBefore(mb,big.nextSibling)}
-  var items=[[rel,'💞','16タイプとの<br>相性マップ',1],[tri,'🔮','タロット<br>3枚引き',0],[love,'💘','おまけ：<br>恋のタイプ',0],[msg,'💌','あなたへの<br>メッセージ',0],[big,'📊','4つの傾向<br>くわしい解説',0],[cta,'🏃','あなたが<br>輝ける職場',1]].filter(function(x){return x[0]});
+  var items=[[rel,'💞','16タイプとの<br>相性マップ',1],[tri,'🔮','タロット<br>3枚引き',0],[love,'💘','あなたの<br>恋のタイプ',0],[msg,'💌','あなたへの<br>メッセージ',0],[big,'📊','4つの傾向<br>くわしい解説',0],[cta,'🏃','あなたが<br>輝ける職場',1]].filter(function(x){return x[0]});
   items.forEach(function(x,i){x[0].setAttribute('data-ztoc',i)});
   var toc=document.createElement('div');toc.className='ztoc';toc.innerHTML='<p>👇 あなたの結果は、あと'+items.length+'つ</p><div>'+items.map(function(x,i){return '<button data-zgo=&quot;'+i+'&quot; class=&quot;'+(x[3]?'hot':'')+'&quot;><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('')+'</div>';
   hero.parentNode.insertBefore(toc,hero.nextSibling);try{postH()}catch(x){}}
@@ -2128,6 +2129,7 @@ function paint(){if(!P)return;
   h.parentNode.insertBefore(s,h.nextSibling);try{postH()}catch(x){}}}
 var _rp=render;render=function(){_rp.apply(this,arguments);try{paint()}catch(x){}};
 })();
+
 /* ===== 同じキャラの全国トップトレーナー（写真つき・公式サイトのトレーナー一覧の写真） ===== */
 (function(){
 window.__zfb=function(c){return src(byCode(c))};var TT={&quot;HLDA&quot;: [[&quot;サワコ&quot;, &quot;本部・元全国No.1&quot;, &quot;&quot;]], &quot;HFDA&quot;: [[&quot;かのん&quot;, &quot;恵比寿&quot;, &quot;https://storage.googleapis.com/studio-cms-assets/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_f7745f18-4942-4415-8b11-6d509f310325_small.webp&quot;], [&quot;はるか&quot;, &quot;恵比寿&quot;, &quot;https://storage.googleapis.com/studio-cms-assets/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_f50d1cd0-2884-447b-9075-52e4d3d2f120_small.webp&quot;]], &quot;HFSA&quot;: [[&quot;なつね&quot;, &quot;表参道&quot;, &quot;https://storage.googleapis.com/studio-cms-assets/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_31144ae9-63b8-4fb8-91ac-5925df240198_small.webp&quot;], [&quot;さき&quot;, &quot;麻布十番&quot;, &quot;https://storage.googleapis.com/studio-cms-assets/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_3e9e87ac-aa73-4056-abf7-8d8fecffdcb6_small.webp&quot;], [&quot;ゆりか&quot;, &quot;麻布十番&quot;, &quot;https://storage.googleapis.com/studio-cms-assets/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_6853dd5e-a097-453f-b240-ae1f6923d787_small.webp&quot;]], &quot;CLDP&quot;: [[&quot;せいら&quot;, &quot;中目黒&quot;, &quot;https://storage.googleapis.com/studio-cms-assets/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_97322ed5-c19f-4c33-ace0-5b6aa791ac73_small.webp&quot;], [&quot;ななか&quot;, &quot;新宿西口・池袋東口&quot;, &quot;https://storage.googleapis.com/studio-cms-assets/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_5a18ce23-0f66-4b84-bb47-54fdc6d7a4d0_small.webp&quot;]], &quot;CLSP&quot;: [[&quot;りさ&quot;, &quot;高崎&quot;, &quot;https://storage.googleapis.com/studio-design-asset-files/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_43cc84d4-a134-4b1f-9a5f-b325717b92d8_small.webp&quot;]], &quot;CFDP&quot;: [[&quot;あーさー&quot;, &quot;学芸大学&quot;, &quot;https://storage.googleapis.com/studio-design-asset-files/projects/BmqMvppYaX/s-2160x2700_v-frms_webp_9515d7e6-54c7-4ec2-aaa8-960ed7d4f2f7_small.webp&quot;], [&quot;みなみ&quot;, &quot;赤坂&quot;, &quot;https://storage.googleapis.com/studio-design-asset-files/projects/BmqMvppYaX/s-1023x1537_v-fms_webp_d0cb5c90-7102-487e-a6c7-08f3f6046133_small.webp&quot;]], &quot;CFDA&quot;: [[&quot;あゆみ&quot;, &quot;麻布十番&quot;, &quot;https://storage.googleapis.com/studio-cms-assets/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_500ad9e7-6578-4175-8d5d-6a86031ef9fe_small.webp&quot;]], &quot;CFSP&quot;: [[&quot;まゆ&quot;, &quot;神戸三宮&quot;, &quot;https://storage.googleapis.com/studio-design-asset-files/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_323f107d-80b6-48b8-a223-b47232a750de_small.webp&quot;], [&quot;こうめ&quot;, &quot;赤坂&quot;, &quot;https://storage.googleapis.com/studio-design-asset-files/projects/BmqMvppYaX/s-941x1672_v-fms_webp_90eba446-f47c-4bc5-824c-3d8864592513_middle.webp&quot;]], &quot;CFSA&quot;: [[&quot;ゆん&quot;, &quot;広島新天地・八丁堀&quot;, &quot;https://storage.googleapis.com/studio-design-asset-files/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_f1dfaf71-f7c5-4756-ac10-9c357d74f29f_small.webp&quot;], [&quot;ゆりな&quot;, &quot;恵比寿&quot;, &quot;https://storage.googleapis.com/studio-cms-assets/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_f9b4422e-0a46-4725-9477-dfd6b93875f3_small.webp&quot;], [&quot;ゆめ&quot;, &quot;浦和&quot;, &quot;https://storage.googleapis.com/studio-cms-assets/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_5055088d-2e2c-4824-97b6-fad3d42f60ed_small.webp&quot;], [&quot;のぞみ&quot;, &quot;麻布十番&quot;, &quot;https://storage.googleapis.com/studio-cms-assets/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_5b457afb-a3cc-47cc-8fab-ce00eed5f145_small.webp&quot;], [&quot;まい&quot;, &quot;麻布十番・三軒茶屋&quot;, &quot;https://storage.googleapis.com/studio-cms-assets/projects/BmqMvppYaX/s-1080x1350_v-fms_webp_4fbe2462-7ead-43c7-9ce6-19fcf94fe396_small.webp&quot;]]};
@@ -2141,6 +2143,54 @@ var _r3=render;render=function(){_r3.apply(this,arguments);try{
  d.innerHTML=list.length?'<h4>🏆 '+(same?'あなたと<em>同じキャラ</em>の<br>全国トップトレーナー':'あなたと<em>同じ組</em>の<br>全国トップトレーナー')+'</h4><div class=&quot;zm&quot;>'+list.join('')+'</div><p>2026年 下半期表彰会に出演した、全力ストレッチの売れっ子トレーナーです</p>':'<h4>🏆 このキャラの全国トップトレーナーは<br><em>まだいません</em></h4><p>あなたが、このキャラの第1号トップトレーナーになるかも？</p>';
  toc.parentNode.insertBefore(d,toc.nextSibling);try{track('top_same',{type:c,once:1})}catch(x){}try{postH()}catch(x){}
 }catch(x){}};
+})();
+/* ===== 現役トレーナー用：あなたの可能性＋匿名ボックス（2026-12-17） ===== */
+(function(){
+
+/* 匿名：送る時刻をランダムに10〜120分ずらす（診断の記録と時刻で結びつかないように）。ページを閉じた場合は、次にサイトを開いたときに送る */
+var QK='znAnonQ';function qget(){try{return JSON.parse(localStorage.getItem(QK)||'[]')}catch(e){return null}}function qset(a){try{localStorage.setItem(QK,JSON.stringify(a));return true}catch(e){return false}}
+function flush(){var a=qget();if(!a||!a.length)return;var now=Date.now(),keep=[];a.forEach(function(x){if(x.at<=now)send([['anon',5],[x.c,10],[x.t,600]]);else keep.push(x)});qset(keep)}
+function queue(c,t){var a=qget();if(a===null){var fb=function(){send([['anon',5],[c,10],[t,600]]);window.removeEventListener('pagehide',fb);fb=function(){}};setTimeout(function(){fb()},(3+Math.random()*7)*60000);window.addEventListener('pagehide',fb);return}a.push({c:c,t:t,at:Date.now()+(10+Math.random()*110)*60000});qset(a)}
+setInterval(flush,60000);setTimeout(flush,3000);
+if(AUD!=='staff')return;
+var TP={
+HLDP:['みんなを同じ方向に走らせる号令力','店長・エリアの旗ふり役。新人研修のリーダー','自分だけで全部背負いこんだとき','笛はひとりで吹かなくていい。'],
+HLDA:['場の空気をいっきに変える突破力','イベント・SNS・新しい企画の顔。店の看板トレーナー','ルールや型にしばられて息苦しいとき','あなたのアイデアは、まだ試されていないだけ。'],
+HLSP:['人を迷わせない段取り力と、熱いサポート','新人の育成担当・教育チームの中心','がんばりが数字に見えないとき','あなたが整えた道で、誰かが今日も迷わずにすんでいる。'],
+HLSA:['その場で人を巻きこむ実況力','お客さまの心をつかむ接客No.1。店の雰囲気づくりのエース','気持ちが乗らない日が続くとき','声が出ない日があっても、あなたの価値は変わらない。'],
+HFDP:['楽しさを計画で形にするプロデュース力','店のイベント企画・チームの盛り上げ役から店長へ','盛り上げ役ばかりで自分がすり減ったとき','あなたが楽しめていることが、いちばんの企画。'],
+HFDA:['ノリと勢いで道をひらく行動力','新店オープン・新メニューの切り込み隊長','がんばりが空回りしている気がするとき','止まって見えるのは、助走中だから。'],
+HFSP:['毎日を明るく保つ安定した元気','リピーターが絶えない指名トレーナー・店の安心役','元気でいなきゃと無理しているとき','ごきげんじゃない日も、ここにいていい。'],
+HFSA:['相手の気持ちにまっすぐ寄り添う共感力','お客さまの「また来たい」をつくる担当トレーナー・新人の相談相手','人の気持ちを受けとめすぎて疲れたとき','あなたの涙は、ちゃんと届いている。'],
+CLDP:['先を読んで周りを引っぱる冷静さ','後輩の目標になる先輩・店長候補・技術の講師','頼られすぎて自分の相談ができないとき','センパイにも、相談できる場所がある。'],
+CLDA:['小さな変化に気づく観察力','お客さまの体の変化を見ぬく技術担当・改善の提案役','気づいても言い出せないとき','あなたが見つけた「違和感」は、店を良くする宝もの。'],
+CLSP:['言われる前に動ける先回り力','店をまわす要のポジション・オペレーションの改善役','気づかれない気配りが続いたとき','見えないところのがんばりも、ちゃんと見ている人がいる。'],
+CLSA:['目立たずに結果を出す確かな技術','技術の指導役・クレームも安心してまかせられる人','評価されにくいと感じたとき','しれっと出した結果は、数字に残っている。'],
+CFDP:['だまって背中で見せる存在感','チームの軸・ベテランとして店を支える柱','言葉にしない分、ひとりで抱えたとき','親分にも、しゃべらなくていい相談箱がある。'],
+CFDA:['ひらめきで流れを変える感性','新しい施術・サービスのアイデア担当','アイデアが形にならずモヤモヤするとき','ひらめきは、書いて出したら半分かなう。'],
+CFSP:['安心して身をあずけられる包容力','お客さまの心と体をほぐす指名No.1・新人のよりどころ','人を癒やして自分が疲れたとき','センセイだって、保健室に行っていい。'],
+CFSA:['いるだけで場がゆるむ空気','初めてのお客さまの担当・チームの緩衝材','自分のペースが合わないと感じたとき','あなたのペースで伸びる道が、ここにもある。']};
+var CAT=[['more','🔼 もっと増やしてほしい','シフト・指名・研修・休み・道具など'],['worry','💭 困っている・悩んでいる','人間関係・体のこと・お客さまのことなど'],['try','🌱 やってみたいことがある','新しい施術・企画・役割など'],['idea','💡 お店や会社への提案','こうしたらもっと良くなる、など'],['other','✉️ その他・ただ聞いてほしい','']];
+var RE={more:'「増やしたい」は、もっと伸びたいサイン。',worry:'話してくれて、ありがとう。ひとりで抱えなくて大丈夫です。',try:'やってみたい気持ちは、もう一歩目。',idea:'あなたの目線の提案は、お店を良くするヒントです。',other:'言葉にしてくれて、ありがとう。'};
+var css=document.createElement('style');css.textContent='.zan{max-width:720px;margin:16px auto 0;border-radius:26px;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);overflow:hidden}.zan .hd{background:linear-gradient(135deg,#6a3fd6,#ff4f97);color:#fff;padding:16px;text-align:center}.zan .hd b{display:block;font-size:18px;line-height:1.5}.zan .hd small{font-size:12px;opacity:.95}.zan .bd{padding:14px 16px}.zan dl{margin:0;display:grid;gap:8px}.zan dt{font-size:12px;font-weight:900;color:#6a3fd6}.zan dd{margin:0 0 4px;font-weight:700;line-height:1.6}.zan .msg{background:#fff3f8;border-radius:16px;padding:10px 12px;font-weight:900;text-align:center;margin:6px 0 2px}.zan h5{margin:16px 0 8px;font-size:16px;text-align:center}.zan .cats{display:grid;gap:6px}.zan .cats label{display:flex;gap:8px;align-items:flex-start;border:2px solid #e5dcf7;border-radius:14px;padding:8px 10px;cursor:pointer;font-weight:900;font-size:14px}.zan .cats label small{display:block;font-weight:700;font-size:11px;opacity:.7}.zan .cats input{width:auto!important;height:auto!important;flex:none;margin:3px 0 0!important;padding:0!important}.zan .cats label>span{flex:1;text-align:left}.zan .cats label.on{border-color:#6a3fd6;background:#f4efff}.zan textarea{width:100%;min-height:110px;margin-top:10px;border:2px solid #e5dcf7;border-radius:14px;padding:10px;font:inherit;font-size:14px;box-sizing:border-box}.zan .note{font-size:11px;opacity:.75;margin:6px 0 0;line-height:1.6}.zan button.go{display:block;width:100%;margin-top:10px;border:0;border-radius:999px;padding:12px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(180deg,#8a5cf0,#6a3fd6);box-shadow:0 4px 0 #3d2391;cursor:pointer}.zan button.go:disabled{opacity:.5}.zan .done{padding:16px;text-align:center}.zan .done b{display:block;font-size:17px;margin-bottom:6px}.zan .done p{margin:6px 0;line-height:1.7;font-weight:700}';document.head.appendChild(css);
+function box(c){var t=TP[c]||TP.CFSA,nm=NM[c]||'';
+ return '<div class=&quot;zan&quot;><div class=&quot;hd&quot;><b>🌱 '+esc(nm)+'のあなたが、全力でもっと伸びる道</b><small>現役トレーナーのあなただけに見えています</small></div><div class=&quot;bd&quot;><dl><dt>ここで光るあなたの力</dt><dd>'+esc(t[0])+'</dd><dt>全力ストレッチでの、あなたの可能性</dt><dd>'+esc(t[1])+'</dd><dt>つまずきやすいのは…</dt><dd>'+esc(t[2])+'</dd></dl><p class=&quot;msg&quot;>'+esc(t[3])+'</p>'
+ +'<h5>📮 匿名ボックス｜なんでも1行から</h5><div class=&quot;cats&quot;>'+CAT.map(function(x,i){return '<label><input type=&quot;radio&quot; name=&quot;zcat&quot; value=&quot;'+x[0]+'&quot;'+(i?'':' checked')+'><span>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span></label>'}).join('')+'</div>'
+ +'<textarea id=&quot;ztx&quot; maxlength=&quot;600&quot; placeholder=&quot;例）指名をもっと増やしたいけど、何からやればいいかわからない&quot;></textarea>'
+ +'<p class=&quot;note&quot;>🔒 名前・店舗・診断結果は、いっしょに送られません。送られるのは「えらんだ項目」と「書いた文」だけで、だれが書いたかわからないよう、届く時間もずらします。本部の制作広報部が読み、みんなが働きやすくなるために使います。</p>'
+ +'<button class=&quot;go&quot; id=&quot;zgo&quot;>匿名で送る</button></div></div>'}
+var _r=render;render=function(){_r.apply(this,arguments);try{
+ if(st.view!=='result'||!st.code||document.querySelector('.zan')||document.getElementById('sf'))return;var anchor=document.querySelector('.ztt')||document.querySelector('.ztoc')||document.querySelector('.rhero');if(!anchor)return;
+ var d=document.createElement('div');d.innerHTML=box(st.code);var el=d.firstChild;el.setAttribute('data-ztoc','anon');anchor.parentNode.insertBefore(el,anchor.nextSibling);
+ var g=document.querySelector('.ztoc > div');if(g&amp;&amp;!g.querySelector('[data-zgo=&quot;anon&quot;]')){var b=document.createElement('button');b.setAttribute('data-zgo','anon');b.className='hot';b.innerHTML='<span>📮</span>あなたの可能性<br>＆匿名ボックス';g.insertBefore(b,g.firstChild);var p=document.querySelector('.ztoc > p');if(p)p.textContent='👇 あなたの結果は、あと'+g.children.length+'つ'}
+ try{postH()}catch(x){}
+}catch(x){}};
+document.addEventListener('change',function(e){if(e.target&amp;&amp;e.target.name==='zcat'){document.querySelectorAll('.zan .cats label').forEach(function(l){l.classList.toggle('on',l.querySelector('input').checked)})}});
+document.addEventListener('click',function(e){var b=e.target.closest&amp;&amp;e.target.closest('#zgo');if(!b)return;e.preventDefault();var tx=(document.getElementById('ztx')||{}).value||'';tx=tx.trim();if(!tx){var t=document.getElementById('ztx');if(t){t.focus();t.placeholder='ひとことだけでも大丈夫です';}return}
+ var cat=(document.querySelector('input[name=zcat]:checked')||{}).value||'other',grp=GN[st.code.slice(0,2)]||'';b.disabled=true;b.textContent='送信中…';
+ Promise.resolve(queue(cat,tx)).then(function(){var t=TP[st.code]||TP.CFSA,c=CAT.filter(function(x){return x[0]===cat})[0];var bd=document.querySelector('.zan .bd');
+  bd.innerHTML='<div class=&quot;done&quot;><b>📮 匿名で受け取りました</b><p style=&quot;font-size:12px;opacity:.75&quot;>だれが書いたかわからないように、届く時間をずらして送ります</p><p>'+esc(RE[cat]||RE.other)+'</p><p>'+esc(NM[st.code]||'')+'のあなたには<br>「'+esc(t[0])+'」があります。</p><p class=&quot;msg&quot;>'+esc(t[3])+'</p><p style=&quot;font-size:12px;opacity:.75&quot;>何度でも送れます。ページを開き直すと、もう一度書けます。</p></div>';try{postH()}catch(x){}})});
+document.addEventListener('click',function(e){var b=e.target.closest&amp;&amp;e.target.closest('[data-zgo=&quot;anon&quot;]');if(!b)return;var t=document.querySelector('.zan');if(t){e.stopPropagation();t.scrollIntoView({behavior:'smooth',block:'start'})}},true);
 })();
 render();track('view',{once:1});
 })();
