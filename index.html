@@ -2148,9 +2148,11 @@ var _r3=render;render=function(){_r3.apply(this,arguments);try{
 (function(){
 
 /* 匿名：送る時刻をランダムに10〜120分ずらす（診断の記録と時刻で結びつかないように）。ページを閉じた場合は、次にサイトを開いたときに送る */
+var ARX='https://docs.google.com/forms/d/e/1FAIpQLScvhkrH2Gya--dciaOygnqeEo7dmxzq12xYLd1DrIaPVu28Wg/formResponse',AEN='entry.1990081897',ACL={more:'もっと増やしてほしい',worry:'困っている・悩んでいる',try:'やってみたいこと',idea:'お店や会社への提案',other:'その他・聞いてほしい'};
+function sendAnon(c,t){try{var b=new URLSearchParams();b.append(AEN,'【'+(ACL[c]||c)+'】'+String(t||'').slice(0,600));return fetch(ARX,{method:'POST',mode:'no-cors',keepalive:true,body:b}).catch(function(){})}catch(e){return Promise.resolve()}}
 var QK='znAnonQ';function qget(){try{return JSON.parse(localStorage.getItem(QK)||'[]')}catch(e){return null}}function qset(a){try{localStorage.setItem(QK,JSON.stringify(a));return true}catch(e){return false}}
-function flush(){var a=qget();if(!a||!a.length)return;var now=Date.now(),keep=[];a.forEach(function(x){if(x.at<=now)send([['anon',5],[x.c,10],[x.t,600]]);else keep.push(x)});qset(keep)}
-function queue(c,t){var a=qget();if(a===null){var fb=function(){send([['anon',5],[c,10],[t,600]]);window.removeEventListener('pagehide',fb);fb=function(){}};setTimeout(function(){fb()},(3+Math.random()*7)*60000);window.addEventListener('pagehide',fb);return}a.push({c:c,t:t,at:Date.now()+(10+Math.random()*110)*60000});qset(a)}
+function flush(){var a=qget();if(!a||!a.length)return;var now=Date.now(),keep=[];a.forEach(function(x){if(x.at<=now)sendAnon(x.c,x.t);else keep.push(x)});qset(keep)}
+function queue(c,t){var a=qget();if(a===null){var fb=function(){sendAnon(c,t);window.removeEventListener('pagehide',fb);fb=function(){}};setTimeout(function(){fb()},(3+Math.random()*7)*60000);window.addEventListener('pagehide',fb);return}a.push({c:c,t:t,at:Date.now()+(10+Math.random()*110)*60000});qset(a)}
 setInterval(flush,60000);setTimeout(flush,3000);
 if(AUD!=='staff')return;
 var TP={
@@ -2177,7 +2179,7 @@ function box(c){var t=TP[c]||TP.CFSA,nm=NM[c]||'';
  return '<div class=&quot;zan&quot;><div class=&quot;hd&quot;><b>🌱 '+esc(nm)+'のあなたが、全力でもっと伸びる道</b><small>現役トレーナーのあなただけに見えています</small></div><div class=&quot;bd&quot;><dl><dt>ここで光るあなたの力</dt><dd>'+esc(t[0])+'</dd><dt>全力ストレッチでの、あなたの可能性</dt><dd>'+esc(t[1])+'</dd><dt>つまずきやすいのは…</dt><dd>'+esc(t[2])+'</dd></dl><p class=&quot;msg&quot;>'+esc(t[3])+'</p>'
  +'<h5>📮 匿名ボックス｜なんでも1行から</h5><div class=&quot;cats&quot;>'+CAT.map(function(x,i){return '<label><input type=&quot;radio&quot; name=&quot;zcat&quot; value=&quot;'+x[0]+'&quot;'+(i?'':' checked')+'><span>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span></label>'}).join('')+'</div>'
  +'<textarea id=&quot;ztx&quot; maxlength=&quot;600&quot; placeholder=&quot;例）指名をもっと増やしたいけど、何からやればいいかわからない&quot;></textarea>'
- +'<p class=&quot;note&quot;>🔒 名前・店舗・診断結果は、いっしょに送られません。送られるのは「えらんだ項目」と「書いた文」だけで、だれが書いたかわからないよう、届く時間もずらします。本部の制作広報部が読み、みんなが働きやすくなるために使います。</p>'
+ +'<p class=&quot;note&quot;>🔒 名前・店舗・診断結果は、いっしょに送られません。送られるのは「えらんだ項目」と「書いた文」だけで、だれが書いたかわからないよう、届く時間もずらします。届いた声は、本部の制作広報部の担当者だけが読み、みんなが働きやすくなるために使います。</p>'
  +'<button class=&quot;go&quot; id=&quot;zgo&quot;>匿名で送る</button></div></div>'}
 var _r=render;render=function(){_r.apply(this,arguments);try{
  if(st.view!=='result'||!st.code||document.querySelector('.zan')||document.getElementById('sf'))return;var anchor=document.querySelector('.ztt')||document.querySelector('.ztoc')||document.querySelector('.rhero');if(!anchor)return;
