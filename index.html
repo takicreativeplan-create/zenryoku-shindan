@@ -2079,7 +2079,7 @@ function pageBanner(){var pg=st.pg,e=axL('e'),t=axL('t'),r=axL('r'),p=axL('p'),l
 var _rd=render;render=function(){_rd.apply(this,arguments);try{after()}catch(x){}};
 function after(){
  if(st.view==='home'){var fv=document.querySelector('.fv');if(fv&amp;&amp;!fv.querySelector('.zq1')){var btn=[...fv.querySelectorAll('button,a')].filter(function(b){return /診断スタート/.test(b.textContent)})[0];
-  var q=Q[0],w=document.createElement('div');w.innerHTML='<div class=&quot;zq1&quot;><span class=&quot;zk&quot;>Q1 / 18　タップでスタート</span><h3>'+esc(q[0])+'</h3><div class=&quot;zb&quot;><button data-zq1=&quot;1&quot;>'+esc(q[2])+'</button><button data-zq1=&quot;0&quot;>'+esc(q[3])+'</button></div><small>約90秒・無料・登録なし。名前もメールも不要です</small></div><div class=&quot;zpr&quot;><span>キャラ判明 <em>113人</em>突破</span><span>いちばん多い：<em>保健室のセンセイ</em></span><span>熱血ブレーン組は<em>たった4%</em></span><span><em>アツアツ実況アナ</em>はまだ0人</span></div>';
+  var q=Q[0],w=document.createElement('div');w.innerHTML='<div class=&quot;zq1&quot;><span class=&quot;zk&quot;>Q1 / 18　タップでスタート</span><h3>'+esc(q[0])+'</h3><div class=&quot;zb&quot;><button data-zq1=&quot;1&quot;>'+esc(q[2])+'</button><button data-zq1=&quot;0&quot;>'+esc(q[3])+'</button></div><small>約90秒・無料・登録なし。名前もメールも不要です</small></div><div class=&quot;zpr&quot;><span>キャラ判明 <em>159人</em>突破</span><span>いちばん多い：<em>保健室のセンセイ</em></span><span>熱血ブレーン組は<em>たった6%</em></span><span><em>アツアツ実況アナ</em>はまだ1人</span></div>';
   if(btn){btn.style.display='none';btn.parentNode.insertBefore(w,btn)}else fv.appendChild(w);try{postH()}catch(x){}}}
  if(st.view==='test'&amp;&amp;st.pg>0){var f=document.getElementById('q'+(st.pg*4));if(f&amp;&amp;!document.querySelector('.zpb')){var d=document.createElement('div');d.innerHTML=pageBanner();if(d.firstChild)f.parentNode.insertBefore(d.firstChild,f);try{postH()}catch(x){}}}
  var fm=document.getElementById('pf')||document.getElementById('sf');if(fm&amp;&amp;!document.querySelector('.zpb4')){var e4=axL('e'),t4=axL('t'),r4=axL('r'),p4=axL('p');if(e4&amp;&amp;p4){var d4=document.createElement('div');d4.innerHTML='<div class=&quot;zpb zpb4&quot;><div class=&quot;zlt&quot;>'+[e4,t4,r4,p4].map(function(x){return '<i class=&quot;on&quot;>'+x+'</i>'}).join('')+'</div><b>4文字目が決まりました！「'+p4+'＝'+axN('p',p4)+'」</b><p>あなたの4文字は「'+e4+t4+r4+p4+'」。どのキャラかは、このあと発表です。</p></div>';var sec=fm.closest('section')||fm.parentNode;var tgt=sec.querySelector('.in')||sec;tgt.insertBefore(d4.firstChild,tgt.firstChild);try{postH()}catch(x){}}}
@@ -2103,14 +2103,14 @@ document.addEventListener('click',function(e){var b=e.target.closest&amp;&amp;e.
  setTimeout(function(){if(st.view!=='test'||st.pg!==pg)return;var from=pg*4,ok=[0,1,2,3].filter(function(k){return from+k<Q.length}).every(function(k){return st.ans[from+k]!=null});var nb=document.querySelector('[data-pg=&quot;1&quot;]');if(ok&amp;&amp;nb&amp;&amp;!nb.disabled)nb.click()},750)});
 })();
 
-/* ===== レア度バッジ（12/15時点の一般の結果113人から） ===== */
+/* ===== レア度バッジ（12/19時点の一般の結果159人から） ===== */
 (function(){
-var RC={CFSP:18,CFDA:17,CFSA:17,HFDA:12,HFSA:8,CFDP:8,CLDP:7,HFDP:7,CLSP:5,CLSA:5,HFSP:3,HLSP:2,CLDA:2,HLDP:2,HLDA:1,HLSA:0},RT=113;
+var RC={CFSP:28,CFSA:27,CFDA:23,CLSP:12,HFSA:11,HFDA:10,CFDP:9,HFDP:9,CLDP:7,CLSA:5,HFSP:5,HLSP:4,HLDA:3,CLDA:3,HLDP:2,HLSA:1},RT=159;
 function rare(c){var n=RC[c];if(n==null)return null;var p=Math.round(n/RT*100);var rk=Object.keys(RC).sort(function(a,b){return RC[a]-RC[b]}).indexOf(c)+1;
  if(n===0)return {t:'まだ診断した人0人！あなたが全国第1号',l:'第1号',p:0,rk:16};
  return {t:(p<=3?'超レア！':p<=6?'レア！':'')+'全国で'+(p<1?'1%未満':p+'%')+'のキャラ（レア度 16キャラ中'+rk+'位）',l:p+'%',p:p,rk:rk}}
 var css=document.createElement('style');css.textContent='.zrare{background:linear-gradient(90deg,#ffe14d,#ffb84d)!important;position:relative;z-index:3;display:block;width:max-content;max-width:92%;margin:0 auto 10px;background:linear-gradient(90deg,#ffe14d,#ffb84d);border:2.5px solid var(--ink);border-radius:999px;padding:5px 16px;font-weight:900;font-size:14px;box-shadow:0 3px 0 var(--ink);text-align:center}.zrare small{display:block;font-size:10px;font-weight:700;opacity:.8}';document.head.appendChild(css);
-var _r2=render;render=function(){_r2.apply(this,arguments);try{if(st.view==='result'&amp;&amp;st.code){var h=document.querySelector('.rhero');var r=rare(st.code);if(h&amp;&amp;r&amp;&amp;!h.querySelector('.zrare')){var d=document.createElement('p');d.className='zrare';d.innerHTML='💎 '+r.t+'<small>12/15時点・一般の診断113人の集計</small>';var t=h.querySelector('.in')||h;t.insertBefore(d,t.firstChild)}}}catch(x){}};
+var _r2=render;render=function(){_r2.apply(this,arguments);try{if(st.view==='result'&amp;&amp;st.code){var h=document.querySelector('.rhero');var r=rare(st.code);if(h&amp;&amp;r&amp;&amp;!h.querySelector('.zrare')){var d=document.createElement('p');d.className='zrare';d.innerHTML='💎 '+r.t+'<small>12/19時点・一般の診断159人の集計</small>';var t=h.querySelector('.in')||h;t.insertBefore(d,t.firstChild)}}}catch(x){}};
 var _st=shareText;shareText=function(c){var r=rare(c),s=_st(c);if(!r)return s;return s.replace('でした\n','でした'+(r.p===0?'（全国第1号！）':'（全国で'+r.l+'のレアキャラ）')+'\n')};
 })();
 /* ===== 友だちとの相性（シェアされたURLの「16type_コード」から／2026-12-17） ===== */
