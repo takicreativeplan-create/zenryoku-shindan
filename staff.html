@@ -949,7 +949,8 @@ var DEV=(function(){var w=window.innerWidth||0;return w<600?'スマホ':w<1024?'
 var SENT={};
 function clean(v,n){return String(v==null?'':v).replace(/[|\r\n\t]/g,' ').slice(0,n||200)}
 function send(parts){if(!RX||!RX_ENTRY)return Promise.resolve(false);try{var b=new URLSearchParams();b.append(RX_ENTRY,parts.map(function(p){return clean(p[0],p[1])}).join('|'));return fetch(RX,{method:'POST',mode:'no-cors',keepalive:true,body:b}).then(function(){return true})}catch(e){return Promise.resolve(false)}}
-function track(ev,o){o=o||{};var key=ev+'|'+(o.once||'');if(o.once&amp;&amp;SENT[key])return;SENT[key]=1;if(!LOG_URL)return;try{send([['log',5],[ev,20],[SID,40],[VISIT,6],[DEV,10],[o.type||'',4],[o.sns||'',10],[(function(){try{return document.referrer||''}catch(e){return ''}})(),120],[AUD==='staff'?'現役':'一般',4]])}catch(e){}}
+var ZSRC='';
+function track(ev,o){o=o||{};var key=ev+'|'+(o.once||'');if(o.once&amp;&amp;SENT[key])return;SENT[key]=1;if(!LOG_URL)return;try{send([['log',5],[ev,20],[SID,40],[VISIT,6],[DEV,10],[o.type||'',4],[o.sns||'',10],[(ZSRC?'utm:'+ZSRC+' ':'')+(function(){try{return document.referrer||''}catch(e){return ''}})(),120],[AUD==='staff'?'現役':'一般',4]])}catch(e){}}
 function shareText(c){return '私の働き方タイプは「'+NM[c]+'」（'+GN[c[0]+c[1]]+'・TYPE '+DC(c)+'）でした！\n実は… '+JT[c]+'\nあなたは16タイプのどれ？'}
 var TAGS='全力16タイプ診断,全力ストレッチ';/* サービス名のタグはここに足す */
 var TYPE_PAGES=false;/* タイプ別OGPページができたら true */
@@ -1966,7 +1967,7 @@ document.addEventListener('submit',function(e){if(e.target.id!=='f5')return;e.pr
  var sb=e.target.querySelector('[type=submit]');sb.disabled=true;sb.firstChild.textContent='送信中…';
  var r=score(),full=Object.keys(st.ans).length===Q.length,wish=(H5F.area||'')+(H5F.shops.length?'：'+H5F.shops.join('、'):'');
  var bd=v('f5bd').replace(/-/g,'.');
- var note='【全力診断からのエントリー】'+(full?'タイプ：'+r.code+'（'+NM[r.code]+'）':'タイプ：診断途中')+(wish?' ／ 希望エリア：'+wish:'')+(v('f5ms')?' ／ 聞いてみたいこと：'+v('f5ms'):'')+' ／ 個人情報の取り扱い：同意';
+ var note='【全力診断からのエントリー】'+(full?'タイプ：'+r.code+'（'+NM[r.code]+'）':'タイプ：診断途中')+(wish?' ／ 希望エリア：'+wish:'')+(v('f5ms')?' ／ 聞いてみたいこと：'+v('f5ms'):'')+(ZSRC?' ／ 来た経路：'+ZSRC:'')+' ／ 個人情報の取り扱い：同意';
  var data={src:H5F.src.map(function(s){return s==='この全力診断'?'全力診断':s}),name:v('f5nm'),kana:v('f5kn'),birth:bd,sex:H5F.sex,email:v('f5em'),tel:v('f5tl'),station:v('f5st'),note:note,type:full?r.code:''};
  var id='e'+Date.now(),done=false;
  var fin=function(){cv('entry_done',{type:full?r.code:'',once:1});st.view='done';render();try{postH();toTop()}catch(x){}};
@@ -2112,6 +2113,13 @@ function rare(c){var n=RC[c];if(n==null)return null;var p=Math.round(n/RT*100);v
 var css=document.createElement('style');css.textContent='.zrare{background:linear-gradient(90deg,#ffe14d,#ffb84d)!important;position:relative;z-index:3;display:block;width:max-content;max-width:92%;margin:0 auto 10px;background:linear-gradient(90deg,#ffe14d,#ffb84d);border:2.5px solid var(--ink);border-radius:999px;padding:5px 16px;font-weight:900;font-size:14px;box-shadow:0 3px 0 var(--ink);text-align:center}.zrare small{display:block;font-size:10px;font-weight:700;opacity:.8}';document.head.appendChild(css);
 var _r2=render;render=function(){_r2.apply(this,arguments);try{if(st.view==='result'&amp;&amp;st.code){var h=document.querySelector('.rhero');var r=rare(st.code);if(h&amp;&amp;r&amp;&amp;!h.querySelector('.zrare')){var d=document.createElement('p');d.className='zrare';d.innerHTML='💎 '+r.t+'<small>12/19時点・一般の診断159人の集計</small>';var t=h.querySelector('.in')||h;t.insertBefore(d,t.firstChild)}}}catch(x){}};
 var _st=shareText;shareText=function(c){var r=rare(c),s=_st(c);if(!r)return s;return s.replace('でした\n','でした'+(r.p===0?'（全国第1号！）':'（全国で'+r.l+'のレアキャラ）')+'\n')};
+})();
+/* ===== 来た経路（utm）を記録（2026-12-21／数字の証明用） ===== */
+(function(){
+function pick(q){try{var u=new URLSearchParams(q||'');var s=u.get('utm_source');if(!s)return '';return [s,u.get('utm_medium')||'',u.get('utm_campaign')||''].join('/').slice(0,40)}catch(e){return ''}}
+function setS(q){var v=pick(q);if(v&amp;&amp;!ZSRC){ZSRC=v;try{track('src',{once:1})}catch(x){}}}
+setS(location.search);try{setS(parent.location.search)}catch(x){}
+window.addEventListener('message',function(e){var d=e.data;if(!d||typeof d.znQ!=='string')return;if(!/^https:\/\/(zn-stretch\.com|preview\.studio\.site)$/.test(e.origin))return;setS(d.znQ)});
 })();
 /* ===== 友だちとの相性（シェアされたURLの「16type_コード」から／2026-12-17） ===== */
 (function(){
