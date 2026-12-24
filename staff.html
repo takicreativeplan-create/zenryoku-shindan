@@ -975,17 +975,22 @@ function wrapText(x,t,maxW){var out=[],line='';for(var i=0;i<t.length;i++){var t
 function rrect(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
 function makeCard(c){if(CARD[c])return CARD[c];CARD[c]=(async function(){
  try{await Promise.all([document.fonts.load('400 80px &quot;Mochiy Pop One&quot;'),document.fonts.load('900 40px &quot;Zen Maru Gothic&quot;'),document.fonts.load('700 30px &quot;Noto Sans JP&quot;')])}catch(e){}
- var k=c[0]+c[1],W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+ var RC={CFSA:70,CFSP:67,CLSP:40,CFDA:36,HFDA:25,CLDP:20,HFSA:19,CLSA:19,CFDP:19,HFSP:14,HLDP:12,HFDP:11,HLSP:10,CLDA:10,HLDA:7,HLSA:2},RT=0;for(var q in RC)RT+=RC[q];
+ var pc=Math.max(1,Math.round((RC[c]||0)/RT*100)),k=c[0]+c[1],W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
  x.fillStyle='#fffaf0';x.fillRect(0,0,W,H);
  x.fillStyle=BG[k];x.beginPath();x.arc(W/2,560,420,0,Math.PI*2);x.fill();
  x.fillStyle=COL[k];x.globalAlpha=.85;[[110,170,26],[960,250,18],[150,860,20],[930,800,30],[300,120,12],[800,110,14]].forEach(function(p){x.beginPath();x.arc(p[0],p[1],p[2],0,Math.PI*2);x.fill()});x.globalAlpha=1;
+ x.save();x.fillStyle='#ffe14d';for(var s=0;s<5;s++){var a=[[200,330,22],[880,400,26],[240,640,16],[860,620,18],[540,190,14]][s];x.beginPath();for(var t=0;t<8;t++){var r=t%2?a[2]*.38:a[2],an=t*Math.PI/4-Math.PI/2;x.lineTo(a[0]+r*Math.cos(an),a[1]+r*Math.sin(an))}x.closePath();x.fill()}x.restore();
  try{var im=await loadImg(src(byCode(c)));var ih=660,iw=im.width*ih/im.height;if(iw>780){iw=780;ih=im.height*iw/im.width}x.drawImage(im,W/2-iw/2,880-ih,iw,ih)}catch(e){}
- x.textAlign='center';x.fillStyle='#1f1d2b';x.font='700 36px &quot;Noto Sans JP&quot;,sans-serif';x.fillText('わたしの働き方タイプは',W/2,96);
+ x.textAlign='center';x.fillStyle='#1f1d2b';x.font='900 44px &quot;Zen Maru Gothic&quot;,sans-serif';x.fillText('わたし、これでした。',W/2,100);
+ var pop=Object.keys(RC).sort(function(a,b){return RC[b]-RC[a]}).indexOf(c)+1;var bt=pc<=6?(pc<=3?'超レア！':'レア！')+'全国で'+pc+'%しかいないキャラ':'全国で人気No.'+pop+'のキャラ';x.font='900 32px &quot;Zen Maru Gothic&quot;,sans-serif';var bw=x.measureText(bt).width+64;x.save();x.translate(W/2,168);x.rotate(-0.03);x.fillStyle='#1f1d2b';rrect(x,-bw/2,-30,bw,60,30);x.fill();x.fillStyle='#ffe14d';x.fillText(bt,0,12);x.restore();
  x.fillStyle=COL[k];x.font='900 40px &quot;Zen Maru Gothic&quot;,sans-serif';x.fillText(GN[k]+'の',W/2,945);
  x.fillStyle='#1f1d2b';var fs=100;x.font='400 '+fs+'px &quot;Mochiy Pop One&quot;,sans-serif';while(x.measureText(NM[c]).width>980&amp;&amp;fs>50){fs-=4;x.font='400 '+fs+'px &quot;Mochiy Pop One&quot;,sans-serif'}x.fillText(NM[c],W/2,1055);
  x.font='900 30px &quot;Zen Maru Gothic&quot;,sans-serif';var tw=x.measureText('TYPE '+c).width+64;x.fillStyle=COL[k];rrect(x,W/2-tw/2,1082,tw,54,27);x.fill();x.fillStyle='#fff';x.fillText('TYPE '+DC(c),W/2,1120);
- x.fillStyle='#4a4760';x.font='700 32px &quot;Noto Sans JP&quot;,sans-serif';wrapText(x,'実は… '+JT[c],940).slice(0,2).forEach(function(l,i){x.fillText(l,W/2,1192+i*44)});
- x.fillStyle='#1f1d2b';x.fillRect(0,H-74,W,74);x.fillStyle='#fff';x.font='700 28px &quot;Noto Sans JP&quot;,sans-serif';x.fillText(TAGS.split(',').map(function(t){return '#'+t}).join('  ')+'　｜　全力ストレッチ',W/2,H-27);
+ x.fillStyle='#4a4760';x.font='700 30px &quot;Noto Sans JP&quot;,sans-serif';wrapText(x,'「'+ABIL[c]+'」',960).slice(0,1).forEach(function(l){x.fillText(l,W/2,1186)});
+ var codes=CH.map(function(h){return h.code}),sz=26,gp=8,tw2=16*sz+15*gp,y0=1212;
+ for(var i=0;i<16;i++){var px=W/2-tw2/2+i*(sz+gp),me=codes[i]===c;x.fillStyle=me?COL[k]:'#e2ddef';x.beginPath();x.arc(px+sz/2,y0+sz/2,me?sz/2+4:sz/2,0,Math.PI*2);x.fill();if(!me){x.fillStyle='#a9a3c0';x.font='400 16px &quot;Mochiy Pop One&quot;,sans-serif';x.fillText('?',px+sz/2,y0+sz/2+6)}else{x.fillStyle='#fff';x.font='900 16px &quot;Zen Maru Gothic&quot;,sans-serif';x.fillText('私',px+sz/2,y0+sz/2+6)}}
+ x.fillStyle='#1f1d2b';x.fillRect(0,H-74,W,74);x.fillStyle='#fff';x.font='700 28px &quot;Noto Sans JP&quot;,sans-serif';x.fillText('あなたは16キャラのどれ？　#全力16タイプ診断　｜　全力ストレッチ',W/2,H-27);
  var blob=await new Promise(function(r){cv.toBlob(r,'image/png')});return {url:cv.toDataURL('image/png'),file:new File([blob],c+'_zenryoku16type.png',{type:'image/png'})}})();return CARD[c]}
 function fillCard(c){makeCard(c).then(function(r){var im=document.getElementById('simg'),a=document.getElementById('sdl');if(im)im.src=r.url;if(a)a.href=r.url})}
 var APP={insta:'https://www.instagram.com/',tiktok:'https://www.tiktok.com/upload'};
@@ -1980,6 +1985,7 @@ document.addEventListener('submit',function(e){if(e.target.id!=='f5')return;e.pr
  setTimeout(function(){fail('timeout')},25000)},true);
 
 (function(){var o=render;render=function(){o();try{if(st.view==='result'&amp;&amp;AUD!=='staff'&amp;&amp;st.code&amp;&amp;!document.querySelector('[data-cv=&quot;sec_cta_top&quot;]')){setTimeout(function(){if(document.querySelector('[data-cv=&quot;sec_cta_top&quot;]'))return;var hr=document.querySelector('main .zpair')||document.querySelector('main .rhero');if(hr){hr.insertAdjacentHTML('afterend',h5mini(st.code,'top'));h5watch();try{postH()}catch(x){}}},0)}}catch(e){}}})();
+(function(){var s=document.createElement('style');s.textContent='.zq1 .zb button.zpicked{outline:4px solid #2fcf8a;transform:scale(.97);transition:transform .15s}.zq1ok{margin:12px 0 0;font-weight:800;color:#13804f;animation:zq1f .3s both}.zq1note{background:#e8fff3;border:2px solid #2fcf8a;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-weight:700;text-align:center;line-height:1.6;animation:zq1f .45s both}.zq1hi{animation:zq1p 1.2s ease 2}@keyframes zq1f{from{opacity:0;transform:translateY(6px)}}@keyframes zq1p{50%{box-shadow:0 0 0 6px rgba(47,207,138,.35)}}@media (prefers-reduced-motion:reduce){.zq1ok,.zq1note,.zq1hi{animation:none}}';document.head.appendChild(s)})();
 /* ---------- CV計測（浅い→深い） ---------- */
 var H5SEEN={};
 function h5watch(){if(!('IntersectionObserver' in window))return;var io=h5watch.io||(h5watch.io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var k=x.target.getAttribute('data-cv');if(!H5SEEN[k]){H5SEEN[k]=1;cv('see_'+k,{type:st.code||'',once:k})}}})},{threshold:.35}));
@@ -2082,7 +2088,7 @@ function pageBanner(){var pg=st.pg,e=axL('e'),t=axL('t'),r=axL('r'),p=axL('p'),l
 var _rd=render;render=function(){_rd.apply(this,arguments);try{after()}catch(x){}};
 function after(){
  if(st.view==='home'){var fv=document.querySelector('.fv');if(fv&amp;&amp;!fv.querySelector('.zq1')){var btn=[...fv.querySelectorAll('button,a')].filter(function(b){return /診断スタート/.test(b.textContent)})[0];
-  var q=Q[0],w=document.createElement('div');w.innerHTML='<div class=&quot;zq1&quot;><span class=&quot;zk&quot;>Q1 / 18　タップでスタート</span><h3>'+esc(q[0])+'</h3><div class=&quot;zb&quot;><button data-zq1=&quot;1&quot;>'+esc(q[2])+'</button><button data-zq1=&quot;0&quot;>'+esc(q[3])+'</button></div><small>約90秒・無料・登録なし。名前もメールも不要です</small></div><div class=&quot;zpr&quot;><span>キャラ判明 <em>159人</em>突破</span><span>いちばん多い：<em>保健室のセンセイ</em></span><span>熱血ブレーン組は<em>たった6%</em></span><span><em>アツアツ実況アナ</em>はまだ1人</span></div>';
+  var q=Q[0],w=document.createElement('div');w.innerHTML='<div class=&quot;zq1&quot;><span class=&quot;zk&quot;>Q1 / 18　タップでスタート</span><h3>'+esc(q[0])+'</h3><div class=&quot;zb&quot;><button data-zq1=&quot;1&quot;>'+esc(q[2])+'</button><button data-zq1=&quot;0&quot;>'+esc(q[3])+'</button></div><small>約90秒・無料・登録なし。名前もメールも不要です</small></div><div class=&quot;zpr&quot;><span>キャラ判明 <em>380人</em>突破</span><span>いちばん多い：<em>ミスターひなたぼっこ</em></span><span>熱血ブレーン組は<em>たった8%</em></span><span><em>アツアツ実況アナ</em>はまだ2人</span></div>';
   if(btn){btn.style.display='none';btn.parentNode.insertBefore(w,btn)}else fv.appendChild(w);try{postH()}catch(x){}}}
  if(st.view==='test'&amp;&amp;st.pg>0){var f=document.getElementById('q'+(st.pg*4));if(f&amp;&amp;!document.querySelector('.zpb')){var d=document.createElement('div');d.innerHTML=pageBanner();if(d.firstChild)f.parentNode.insertBefore(d.firstChild,f);try{postH()}catch(x){}}}
  var fm=document.getElementById('pf')||document.getElementById('sf');if(fm&amp;&amp;!document.querySelector('.zpb4')){var e4=axL('e'),t4=axL('t'),r4=axL('r'),p4=axL('p');if(e4&amp;&amp;p4){var d4=document.createElement('div');d4.innerHTML='<div class=&quot;zpb zpb4&quot;><div class=&quot;zlt&quot;>'+[e4,t4,r4,p4].map(function(x){return '<i class=&quot;on&quot;>'+x+'</i>'}).join('')+'</div><b>4文字目が決まりました！「'+p4+'＝'+axN('p',p4)+'」</b><p>あなたの4文字は「'+e4+t4+r4+p4+'」。どのキャラかは、このあと発表です。</p></div>';var sec=fm.closest('section')||fm.parentNode;var tgt=sec.querySelector('.in')||sec;tgt.insertBefore(d4.firstChild,tgt.firstChild);try{postH()}catch(x){}}}
@@ -2096,8 +2102,8 @@ function after(){
   hero.parentNode.insertBefore(toc,hero.nextSibling);try{postH()}catch(x){}}
 }
 document.addEventListener('click',function(e){var b=e.target.closest&amp;&amp;e.target.closest('[data-zq1],[data-zgo],[data-zmore]');if(!b)return;e.preventDefault();e.stopPropagation();
- if(b.dataset.zq1!=null){st.ans[0]=b.dataset.zq1==='1'?.75:.25;try{track('start',{once:1});track('home_q1',{once:1})}catch(x){}go('test');
-  setTimeout(function(){var box=document.getElementById('q0');if(box){box.classList.add('done');box.querySelectorAll('.pk').forEach(function(d){var on=+d.dataset.v===st.ans[0];d.classList.toggle('on',on);d.setAttribute('aria-checked',on)});var n=Object.keys(st.ans).length,bi=document.querySelector('.prog .bar i'),sp=document.querySelector('.prog span');if(bi)bi.style.width=(n/Q.length*100)+'%';if(sp)sp.textContent=n+' / '+Q.length;var nx=document.getElementById('q1');if(nx)nx.scrollIntoView({behavior:'smooth',block:'center'})}},120);return}
+ if(b.dataset.zq1!=null){if(st.zq1busy)return;st.zq1busy=1;st.ans[0]=b.dataset.zq1==='1'?.75:.25;try{track('start',{once:1});track('home_q1',{once:1})}catch(x){}b.classList.add('zpicked');var zw=b.closest('.zq1');if(zw&amp;&amp;!zw.querySelector('.zq1ok')){zw.insertAdjacentHTML('beforeend','<p class=&quot;zq1ok&quot;>✅ 1問目OK！ 続きの質問ページをひらきます…</p>')}setTimeout(function(){st.zq1busy=0;go('test');
+  setTimeout(function(){var box=document.getElementById('q0');if(box){box.classList.add('done');box.querySelectorAll('.pk').forEach(function(d){var on=+d.dataset.v===st.ans[0];d.classList.toggle('on',on);d.setAttribute('aria-checked',on)});var n=Object.keys(st.ans).length,bi=document.querySelector('.prog .bar i'),sp=document.querySelector('.prog span');if(bi)bi.style.width=(n/Q.length*100)+'%';if(sp)sp.textContent=n+' / '+Q.length;var nx=document.getElementById('q1');if(nx){if(!document.querySelector('.zq1note'))nx.insertAdjacentHTML('beforebegin','<div class=&quot;zq1note&quot;>✅ 1問目はトップで答えました。<b>続きはこちらから</b>（2問目〜）</div>');nx.classList.add('zq1hi');try{postH()}catch(x){}}}},120)},650);return}
  if(b.dataset.zgo!=null){var t=document.querySelector('[data-ztoc=&quot;'+b.dataset.zgo+'&quot;]');try{track('toc',{type:st.code,once:'z'+b.dataset.zgo})}catch(x){}if(t){t.scrollIntoView({behavior:'smooth',block:'start'});try{window.top.postMessage({cubeTop:1},'*')}catch(x){}}return}
  if(b.dataset.zmore){var f=document.querySelector('.zfold');if(f)f.classList.remove('zfold');b.remove();try{postH()}catch(x){}}
 },true);
@@ -2108,12 +2114,12 @@ document.addEventListener('click',function(e){var b=e.target.closest&amp;&amp;e.
 
 /* ===== レア度バッジ（12/19時点の一般の結果159人から） ===== */
 (function(){
-var RC={CFSP:28,CFSA:27,CFDA:23,CLSP:12,HFSA:11,HFDA:10,CFDP:9,HFDP:9,CLDP:7,CLSA:5,HFSP:5,HLSP:4,HLDA:3,CLDA:3,HLDP:2,HLSA:1},RT=159;
+var RC={CFSA:70,CFSP:67,CLSP:40,CFDA:36,HFDA:25,CLDP:20,HFSA:19,CLSA:19,CFDP:19,HFSP:14,HLDP:12,HFDP:11,HLSP:10,CLDA:10,HLDA:7,HLSA:2},RT=381;
 function rare(c){var n=RC[c];if(n==null)return null;var p=Math.round(n/RT*100);var rk=Object.keys(RC).sort(function(a,b){return RC[a]-RC[b]}).indexOf(c)+1;
  if(n===0)return {t:'まだ診断した人0人！あなたが全国第1号',l:'第1号',p:0,rk:16};
  return {t:(p<=3?'超レア！':p<=6?'レア！':'')+'全国で'+(p<1?'1%未満':p+'%')+'のキャラ（レア度 16キャラ中'+rk+'位）',l:p+'%',p:p,rk:rk}}
 var css=document.createElement('style');css.textContent='.zrare{background:linear-gradient(90deg,#ffe14d,#ffb84d)!important;position:relative;z-index:3;display:block;width:max-content;max-width:92%;margin:0 auto 10px;background:linear-gradient(90deg,#ffe14d,#ffb84d);border:2.5px solid var(--ink);border-radius:999px;padding:5px 16px;font-weight:900;font-size:14px;box-shadow:0 3px 0 var(--ink);text-align:center}.zrare small{display:block;font-size:10px;font-weight:700;opacity:.8}';document.head.appendChild(css);
-var _r2=render;render=function(){_r2.apply(this,arguments);try{if(st.view==='result'&amp;&amp;st.code){var h=document.querySelector('.rhero');var r=rare(st.code);if(h&amp;&amp;r&amp;&amp;!h.querySelector('.zrare')){var d=document.createElement('p');d.className='zrare';d.innerHTML='💎 '+r.t+'<small>12/19時点・一般の診断159人の集計</small>';var t=h.querySelector('.in')||h;t.insertBefore(d,t.firstChild)}}}catch(x){}};
+var _r2=render;render=function(){_r2.apply(this,arguments);try{if(st.view==='result'&amp;&amp;st.code){var h=document.querySelector('.rhero');var r=rare(st.code);if(h&amp;&amp;r&amp;&amp;!h.querySelector('.zrare')){var d=document.createElement('p');d.className='zrare';d.innerHTML='💎 '+r.t+'<small>12/24時点・診断した人の集計</small>';var t=h.querySelector('.in')||h;t.insertBefore(d,t.firstChild)}}}catch(x){}};
 var _st=shareText;shareText=function(c){var r=rare(c),s=_st(c);if(!r)return s;return s.replace('でした\n','でした'+(r.p===0?'（全国第1号！）':'（全国で'+r.l+'のレアキャラ）')+'\n')};
 })();
 /* ===== 来た経路（utm）を記録（2026-12-21／数字の証明用） ===== */
