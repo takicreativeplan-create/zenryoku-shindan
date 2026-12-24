@@ -1914,6 +1914,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&amp;&amp;e.
 R.tarot=function(){return triSec()};R.scene=R.tarot;
 
 /* ---------- 押したくなる応募ボタン ---------- */
+function h5mini(c,from){if(AUD==='staff'||!c)return '';var h=HC[c];return '<section class=&quot;sec h5mini&quot; data-cv=&quot;sec_cta_'+from+'&quot;><div class=&quot;in&quot;><div style=&quot;background:#fff7d6;border-radius:20px;padding:20px 18px;text-align:center&quot;><p style=&quot;margin:0 0 4px;font-weight:700;font-size:13px;opacity:.75&quot;>'+(h?esc(h.name)+'のあなたへ':'診断のついでに')+'</p><p style=&quot;margin:0 0 14px;font-weight:800;font-size:17px;line-height:1.5&quot;>その「'+esc(ABIL[c])+'」、<br>仕事にしてみませんか？</p><button class=&quot;h5go&quot; data-go=&quot;form&quot; data-cv=&quot;cta_'+from+'&quot;>1分で、話を聞いてみる<small>相談だけでもOK・未経験からOK</small></button></div></div></section>'}
 function h5cta(c,from){var h=c&amp;&amp;HC[c];if(AUD==='staff')return '';
  return '<section class=&quot;sec h5cta&quot; data-cv=&quot;sec_cta_'+from+'&quot;><div class=&quot;in&quot;><div class=&quot;h5ctab&quot;>'+(h?'<img src=&quot;'+BUST[byCode(c).no-1]+'&quot; alt=&quot;&quot;>':'')+'<div class=&quot;h5ctt&quot;><p class=&quot;h5pk&quot;>'+(h?esc(h.name)+'のあなたへ':'まだ迷っている、それでもOK')+'</p><h2>'+(h?'その「'+esc(ABIL[c])+'」、<br>お店で待っている人がいます。':'まずは、話を聞くだけでも。')+'</h2><ul class=&quot;h5why&quot;><li>未経験からのスタートが、いちばん多い</li><li>6日間の講習も、入社後の講座も無料</li><li>入力はあと1分。応募前の相談だけでもOK</li></ul><button class=&quot;h5go&quot; data-go=&quot;form&quot; data-cv=&quot;cta_'+from+'&quot;>1分で、話を聞いてみる<small>エントリーは誰でもできます</small></button></div></div></div></section>'}
 
@@ -1978,6 +1979,7 @@ document.addEventListener('submit',function(e){if(e.target.id!=='f5')return;e.pr
  try{window.top.postMessage({type:'zn_entry',id:id,data:data},'*')}catch(x){fail('post')}
  setTimeout(function(){fail('timeout')},25000)},true);
 
+(function(){var o=render;render=function(){o();try{if(st.view==='result'&amp;&amp;AUD!=='staff'&amp;&amp;st.code&amp;&amp;!document.querySelector('[data-cv=&quot;sec_cta_top&quot;]')){setTimeout(function(){if(document.querySelector('[data-cv=&quot;sec_cta_top&quot;]'))return;var hr=document.querySelector('main .zpair')||document.querySelector('main .rhero');if(hr){hr.insertAdjacentHTML('afterend',h5mini(st.code,'top'));h5watch();try{postH()}catch(x){}}},0)}}catch(e){}}})();
 /* ---------- CV計測（浅い→深い） ---------- */
 var H5SEEN={};
 function h5watch(){if(!('IntersectionObserver' in window))return;var io=h5watch.io||(h5watch.io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var k=x.target.getAttribute('data-cv');if(!H5SEEN[k]){H5SEEN[k]=1;cv('see_'+k,{type:st.code||'',once:k})}}})},{threshold:.35}));
