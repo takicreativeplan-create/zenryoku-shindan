@@ -978,17 +978,17 @@ function makeCard(c){if(CARD[c])return CARD[c];CARD[c]=(async function(){
  var RC={CFSA:70,CFSP:67,CLSP:40,CFDA:36,HFDA:25,CLDP:20,HFSA:19,CLSA:19,CFDP:19,HFSP:14,HLDP:12,HFDP:11,HLSP:10,CLDA:10,HLDA:7,HLSA:2},RT=0;for(var q in RC)RT+=RC[q];
  var pc=Math.max(1,Math.round((RC[c]||0)/RT*100)),k=c[0]+c[1],W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
  x.fillStyle='#fffaf0';x.fillRect(0,0,W,H);
- x.fillStyle=BG[k];x.beginPath();x.arc(W/2,560,420,0,Math.PI*2);x.fill();
- x.fillStyle=COL[k];x.globalAlpha=.85;[[110,170,26],[960,250,18],[150,860,20],[930,800,30],[300,120,12],[800,110,14]].forEach(function(p){x.beginPath();x.arc(p[0],p[1],p[2],0,Math.PI*2);x.fill()});x.globalAlpha=1;
- x.save();x.fillStyle='#ffe14d';for(var s=0;s<5;s++){var a=[[200,330,22],[880,400,26],[240,640,16],[860,620,18],[540,190,14]][s];x.beginPath();for(var t=0;t<8;t++){var r=t%2?a[2]*.38:a[2],an=t*Math.PI/4-Math.PI/2;x.lineTo(a[0]+r*Math.cos(an),a[1]+r*Math.sin(an))}x.closePath();x.fill()}x.restore();
- try{var im=await loadImg(src(byCode(c)));var ih=660,iw=im.width*ih/im.height;if(iw>780){iw=780;ih=im.height*iw/im.width}x.drawImage(im,W/2-iw/2,880-ih,iw,ih)}catch(e){}
- x.textAlign='center';x.fillStyle='#1f1d2b';x.font='900 44px &quot;Zen Maru Gothic&quot;,sans-serif';x.fillText('わたし、これでした。',W/2,100);
- var pop=Object.keys(RC).sort(function(a,b){return RC[b]-RC[a]}).indexOf(c)+1;var bt=pc<=6?(pc<=3?'超レア！':'レア！')+'全国で'+pc+'%しかいないキャラ':'全国で人気No.'+pop+'のキャラ';x.font='900 32px &quot;Zen Maru Gothic&quot;,sans-serif';var bw=x.measureText(bt).width+64;x.save();x.translate(W/2,168);x.rotate(-0.03);x.fillStyle='#1f1d2b';rrect(x,-bw/2,-30,bw,60,30);x.fill();x.fillStyle='#ffe14d';x.fillText(bt,0,12);x.restore();
- x.fillStyle=COL[k];x.font='900 40px &quot;Zen Maru Gothic&quot;,sans-serif';x.fillText(GN[k]+'の',W/2,945);
- x.fillStyle='#1f1d2b';var fs=100;x.font='400 '+fs+'px &quot;Mochiy Pop One&quot;,sans-serif';while(x.measureText(NM[c]).width>980&amp;&amp;fs>50){fs-=4;x.font='400 '+fs+'px &quot;Mochiy Pop One&quot;,sans-serif'}x.fillText(NM[c],W/2,1055);
- x.font='900 30px &quot;Zen Maru Gothic&quot;,sans-serif';var tw=x.measureText('TYPE '+c).width+64;x.fillStyle=COL[k];rrect(x,W/2-tw/2,1082,tw,54,27);x.fill();x.fillStyle='#fff';x.fillText('TYPE '+DC(c),W/2,1120);
- x.fillStyle='#4a4760';x.font='700 30px &quot;Noto Sans JP&quot;,sans-serif';wrapText(x,'「'+ABIL[c]+'」',960).slice(0,1).forEach(function(l){x.fillText(l,W/2,1186)});
- var codes=CH.map(function(h){return h.code}),sz=26,gp=8,tw2=16*sz+15*gp,y0=1212;
+ x.fillStyle=BG[k];x.beginPath();x.arc(W/2,610,400,0,Math.PI*2);x.fill();
+ x.fillStyle=COL[k];x.globalAlpha=.85;[[90,260,24],[990,330,18],[130,900,20],[950,840,28],[70,560,12],[1010,600,14]].forEach(function(p){x.beginPath();x.arc(p[0],p[1],p[2],0,Math.PI*2);x.fill()});x.globalAlpha=1;
+ x.save();x.fillStyle='#ffe14d';for(var s=0;s<5;s++){var a=[[220,380,22],[870,440,26],[240,700,16],[850,680,18],[760,290,14]][s];x.beginPath();for(var t=0;t<8;t++){var r=t%2?a[2]*.38:a[2],an=t*Math.PI/4-Math.PI/2;x.lineTo(a[0]+r*Math.cos(an),a[1]+r*Math.sin(an))}x.closePath();x.fill()}x.restore();
+ try{var im=await loadImg(src(byCode(c)));var ih=640,iw=im.width*ih/im.height;if(iw>780){iw=780;ih=im.height*iw/im.width}x.drawImage(im,W/2-iw/2,910-ih,iw,ih)}catch(e){}
+ x.textAlign='center';x.fillStyle='#1f1d2b';x.font='900 44px &quot;Zen Maru Gothic&quot;,sans-serif';x.fillText('わたし、これでした。',W/2,84);
+ var pop=Object.keys(RC).sort(function(a,b){return RC[b]-RC[a]}).indexOf(c)+1;var bt=pc<=6?(pc<=3?'超レア！':'レア！')+'診断した人の'+pc+'%だけのキャラ':(pop===1?'診断した人でいちばん多いキャラ':'診断した人で多い順 '+pop+'位のキャラ');x.font='900 32px &quot;Zen Maru Gothic&quot;,sans-serif';var bw=x.measureText(bt).width+64;x.save();x.translate(W/2,150);x.rotate(-0.03);x.fillStyle='#1f1d2b';rrect(x,-bw/2,-30,bw,60,30);x.fill();x.fillStyle='#ffe14d';x.fillText(bt,0,12);x.restore();
+ x.fillStyle=COL[k];x.font='900 40px &quot;Zen Maru Gothic&quot;,sans-serif';x.fillText(GN[k]+'の',W/2,968);
+ x.fillStyle='#1f1d2b';var fs=100;x.font='400 '+fs+'px &quot;Mochiy Pop One&quot;,sans-serif';while(x.measureText(NM[c]).width>980&amp;&amp;fs>50){fs-=4;x.font='400 '+fs+'px &quot;Mochiy Pop One&quot;,sans-serif'}x.fillText(NM[c],W/2,1072);
+ x.font='900 30px &quot;Zen Maru Gothic&quot;,sans-serif';var tw=x.measureText('TYPE '+c).width+64;x.fillStyle=COL[k];rrect(x,W/2-tw/2,1096,tw,54,27);x.fill();x.fillStyle='#fff';x.fillText('TYPE '+DC(c),W/2,1134);
+ x.fillStyle='#4a4760';x.font='700 30px &quot;Noto Sans JP&quot;,sans-serif';wrapText(x,'「'+ABIL[c]+'」',960).slice(0,1).forEach(function(l){x.fillText(l,W/2,1198)});
+ var codes=CH.map(function(h){return h.code}),sz=26,gp=8,tw2=16*sz+15*gp,y0=1222;
  for(var i=0;i<16;i++){var px=W/2-tw2/2+i*(sz+gp),me=codes[i]===c;x.fillStyle=me?COL[k]:'#e2ddef';x.beginPath();x.arc(px+sz/2,y0+sz/2,me?sz/2+4:sz/2,0,Math.PI*2);x.fill();if(!me){x.fillStyle='#a9a3c0';x.font='400 16px &quot;Mochiy Pop One&quot;,sans-serif';x.fillText('?',px+sz/2,y0+sz/2+6)}else{x.fillStyle='#fff';x.font='900 16px &quot;Zen Maru Gothic&quot;,sans-serif';x.fillText('私',px+sz/2,y0+sz/2+6)}}
  x.fillStyle='#1f1d2b';x.fillRect(0,H-74,W,74);x.fillStyle='#fff';x.font='700 28px &quot;Noto Sans JP&quot;,sans-serif';x.fillText('あなたは16キャラのどれ？　#全力16タイプ診断　｜　全力ストレッチ',W/2,H-27);
  var blob=await new Promise(function(r){cv.toBlob(r,'image/png')});return {url:cv.toDataURL('image/png'),file:new File([blob],c+'_zenryoku16type.png',{type:'image/png'})}})();return CARD[c]}
@@ -2116,8 +2116,8 @@ document.addEventListener('click',function(e){var b=e.target.closest&amp;&amp;e.
 (function(){
 var RC={CFSA:70,CFSP:67,CLSP:40,CFDA:36,HFDA:25,CLDP:20,HFSA:19,CLSA:19,CFDP:19,HFSP:14,HLDP:12,HFDP:11,HLSP:10,CLDA:10,HLDA:7,HLSA:2},RT=381;
 function rare(c){var n=RC[c];if(n==null)return null;var p=Math.round(n/RT*100);var rk=Object.keys(RC).sort(function(a,b){return RC[a]-RC[b]}).indexOf(c)+1;
- if(n===0)return {t:'まだ診断した人0人！あなたが全国第1号',l:'第1号',p:0,rk:16};
- return {t:(p<=3?'超レア！':p<=6?'レア！':'')+'全国で'+(p<1?'1%未満':p+'%')+'のキャラ（レア度 16キャラ中'+rk+'位）',l:p+'%',p:p,rk:rk}}
+ if(n===0)return {t:'まだ診断した人0人！あなたが第1号',l:'第1号',p:0,rk:16};
+ return {t:(p<=3?'超レア！':p<=6?'レア！':'')+'診断した人の'+(p<1?'1%未満':p+'%')+'のキャラ（レア度 16キャラ中'+rk+'位）',l:p+'%',p:p,rk:rk}}
 var css=document.createElement('style');css.textContent='.zrare{background:linear-gradient(90deg,#ffe14d,#ffb84d)!important;position:relative;z-index:3;display:block;width:max-content;max-width:92%;margin:0 auto 10px;background:linear-gradient(90deg,#ffe14d,#ffb84d);border:2.5px solid var(--ink);border-radius:999px;padding:5px 16px;font-weight:900;font-size:14px;box-shadow:0 3px 0 var(--ink);text-align:center}.zrare small{display:block;font-size:10px;font-weight:700;opacity:.8}';document.head.appendChild(css);
 var _r2=render;render=function(){_r2.apply(this,arguments);try{if(st.view==='result'&amp;&amp;st.code){var h=document.querySelector('.rhero');var r=rare(st.code);if(h&amp;&amp;r&amp;&amp;!h.querySelector('.zrare')){var d=document.createElement('p');d.className='zrare';d.innerHTML='💎 '+r.t+'<small>12/24時点・診断した人の集計</small>';var t=h.querySelector('.in')||h;t.insertBefore(d,t.firstChild)}}}catch(x){}};
 var _st=shareText;shareText=function(c){var r=rare(c),s=_st(c);if(!r)return s;return s.replace('でした\n','でした'+(r.p===0?'（全国第1号！）':'（全国で'+r.l+'のレアキャラ）')+'\n')};
