@@ -33,6 +33,8 @@ p{margin:0}button{font:inherit;color:inherit}a{color:inherit}
 .pill.s{padding:8px 18px;font-size:14px;box-shadow:0 4px 0 var(--ink)}
 .pill.l{padding:17px 42px;font-size:18px}
 .pill.ghost{background:#fff;color:var(--ink)}
+.hdj{background:var(--pinkd);white-space:nowrap}
+@media(max-width:860px){.hd .in{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:12px;row-gap:10px}.hdj{order:9;flex:1 1 100%}}
 .pill[disabled]{opacity:.35;pointer-events:none}
 :focus-visible{outline:4px solid var(--yel);outline-offset:3px}
 @media(max-width:860px){.nav{display:none}.hd .pill.s{margin-left:auto}.logo small{display:none}}
@@ -885,6 +887,7 @@ body.h5ura .pill:not(.l){background:#2a2050;color:#fff;border-color:#6f58c9}
  <button class=&quot;logo&quot; data-go=&quot;home&quot; aria-label=&quot;トップへ&quot;><svg width=&quot;40&quot; height=&quot;40&quot; viewBox=&quot;0 0 40 40&quot; aria-hidden=&quot;true&quot;><path d=&quot;M20 3 35 11.5V28.5L20 37 5 28.5V11.5Z&quot; fill=&quot;#8a6fd1&quot;/><path d=&quot;M20 3 35 11.5 20 20 5 11.5Z&quot; fill=&quot;#cdbff3&quot;/><path d=&quot;M20 20V37L5 28.5V11.5Z&quot; fill=&quot;#a993e6&quot;/><path d=&quot;M27 6.5l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z&quot; fill=&quot;#efc25a&quot;/></svg><span><b>全力診断</b><small>全力ストレッチ 働き方タイプ診断</small></span></button>
  <nav class=&quot;nav&quot; aria-label=&quot;メニュー&quot; id=&quot;gnav&quot;><button data-go=&quot;home&quot; data-sec=&quot;zukan&quot;>16タイプ図鑑</button><button data-go=&quot;test&quot;>診断する</button></nav>
  <button class=&quot;pill s&quot; data-go=&quot;test&quot;>診断をはじめる</button>
+ <a class=&quot;pill s hdj&quot; id=&quot;hdJoin&quot; href=&quot;https://zn-stretch.com/recruit#form-1&quot; target=&quot;_top&quot;>全力ストレッチのトレーナーになる！</a>
 </div></header>
 <main id=&quot;view&quot;></main>
 <footer class=&quot;ft&quot;><div class=&quot;in&quot;><span>全力診断｜全力ストレッチの採用体験（試作版）</span><span id=&quot;foot&quot;></span></div></footer>
@@ -937,6 +940,7 @@ var TAROT=[
 /* ===== 求人ページ（recruit）。プレビューではプレビューURL、本番では同じサイトの /recruit に自動で飛びます ===== */
 var RECRUIT=(function(){try{var o=location.ancestorOrigins,t=o&amp;&amp;o.length?o[o.length-1]:'';if(/preview\.studio\.site/.test(t))return 'https://preview.studio.site/live/1pqDeB8paj/recruit';if(t&amp;&amp;!/studio\.design|studioiframesandbox|claude|localhost|null/.test(t))return t+'/recruit'}catch(e){}return 'https://zn-stretch.com/recruit'})();
 function RU(h){return RECRUIT+(h||'')}
+try{document.getElementById('hdJoin').href=RU('#form-1')}catch(e){}
 var AUD='public';/* 現役トレーナー用ページでは 'staff' */
 var PAGE_PATH='/zenryoku-shindan';/* 診断ページのURL（名前を変えたらここも変える） */
 var RX='https://docs.google.com/forms/d/e/1FAIpQLSd5_l20waUV312A3kHyKzPjIrI81sdANtybdbHrZO6qa76WmA/formResponse';/* 受け口：GoogleフォームのformResponseのURL */
@@ -1525,7 +1529,7 @@ function jobs(){var row=function(k,v){return '<div class=&quot;jb-r&quot;><dt>'+
  var area='<div class=&quot;jb-area&quot;>'+AREA.map(function(a){return '<details'+(a[0]==='東京都'?'':' open')+'><summary>'+a[0]+'<span>'+a[1].length+'店舗</span></summary><p>'+a[1].map(function(s){return '<span>'+s+'</span>'}).join('')+'</p></details>'}).join('')+'</div>';
  var inc='<p class=&quot;jb-sub&quot;>未経験からスタートしても、経験とスキルに合わせてステップアップ。</p><div class=&quot;jb-3&quot;>'+[['START','♧','初任給','28','#6d6af0','月給','初任給 28万円'],['AVERAGE INCOME','✦','平均月収','38.3','#a259e6','月収平均','平均年収736万円<br>（月給＋賞与110万円）'],['HIGH INCOME','♛','最高月収','150','#2fa7b5','月収実績','年収1000万超え<br>プレーヤー多数']].map(function(x,i){return '<div class=&quot;'+(i===1?'mid':'')+'&quot;><small>'+x[0]+'</small><i class=&quot;jb-ic&quot;>'+x[1]+'</i><p>'+x[2]+'</p><b style=&quot;color:'+x[4]+'&quot;>'+x[3]+'<em>万円</em></b><span class=&quot;jb-u&quot;>'+x[5]+'</span><span class=&quot;jb-d&quot;>'+x[6]+'</span></div>'}).join('')+'</div><p class=&quot;jb-note&quot;>※当社実績 歩合含みます</p>';
  var mon='<div class=&quot;jb-mon&quot;>'+MON.map(function(m){return '<div><span>'+m[0]+'</span><p>'+m[1]+'</p><b>＝ '+m[2]+'</b></div>'}).join('')+'</div>';
- var wk='<p class=&quot;kicker&quot;>WORK &amp; COMPANY</p><h2>どんなお仕事？<br><em>どんな会社？</em></h2><p class=&quot;sl&quot;>体幹軸調整トレーナーとして、お客さまへの施術と接客をお任せします。</p>'
+ var wk='<p class=&quot;kicker&quot;>ABOUT US</p><h2>診断運営会社の<br><em>ご紹介</em></h2><p class=&quot;sl&quot;>全力診断は、全国70店舗のストレッチ専門店「全力ストレッチ」が運営しています。体幹軸調整トレーナーとして、お客さまへの施術と接客をお任せしています。</p>'
  +'<div class=&quot;wk2&quot;>'+[['🙆‍♀️','SCENE 01','施術','お客さまの体を、ストレッチでほぐして整えるお仕事。'],['💬','SCENE 02','接客','お悩みを聞いて、ぴったりのメニューを一緒に決めるお仕事。']].map(function(x){return '<div><span class=&quot;wk-i&quot;>'+x[0]+'</span><small>'+x[1]+'</small><b>'+x[2]+'</b><p>'+x[3]+'</p></div>'}).join('')+'</div>'
  +'<div class=&quot;wk3&quot;>'+[['全国70店舗','北海道から鹿児島まで。地元でも、上京しても働ける'],['芸能人・モデル御用達','多くのメディアで紹介された体幹軸調整ストレッチサロン'],['研修＋資格','未経験から育つ研修制度。ZST協会認定トレーナー資格も取得可']].map(function(x){return '<div><b>'+x[0]+'</b><p>'+x[1]+'</p></div>'}).join('')+'</div>'
  +'<div class=&quot;wk-m&quot;><p class=&quot;wk-mt&quot;>入社後に伸ばせること</p><div>'+['技術力','カウンセリングスキル','マネジメント能力','店舗運営','独立支援'].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><p class=&quot;wk-mn&quot;>学歴・ブランク・経験は一切不問。「こんなお店にしたい」も遠慮なく。</p></div>';
