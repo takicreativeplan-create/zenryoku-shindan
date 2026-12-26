@@ -1997,6 +1997,23 @@ var det=document.createElement('details');det.className='zdet';det.innerHTML='<s
 var list=[];if(tri)list.push(tri);var n=cta.nextElementSibling;while(n){list.push(n);n=n.nextElementSibling}
 cta.after(det);list.forEach(function(e){if(e!==det)det.appendChild(e)});
 if(rel)rel.insertAdjacentHTML('afterend',act('mid'));try{h5watch()}catch(x){}try{postH()}catch(x){}},80)}catch(e){}}})();
+/* ---------- 余白・文字の調整（12/26） ---------- */
+(function(){var st=document.createElement('style');st.textContent=''
++'.rv{position:relative!important;height:auto!important;padding:44px 0 48px;justify-content:flex-start}'
++'.rv-go{margin-top:22px}'
++'.rv-nm{bottom:72px;font-size:25px;line-height:1.15;z-index:3;-webkit-text-stroke:6px #fff;paint-order:stroke fill;letter-spacing:.02em}'
++'.rv-tg{bottom:46px;z-index:3;font-family:&quot;Zen Maru Gothic&quot;,sans-serif;font-size:12.5px}'
++'.rv-ab{z-index:3;font-family:&quot;Zen Maru Gothic&quot;,sans-serif}'
++'.rgrid>*{min-width:0}'
++'@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)!important;gap:28px}}'
++'.rgrid p,.rgrid small,.rgrid b{overflow-wrap:anywhere}'
++'.zrare{width:fit-content!important;max-width:100%!important;box-sizing:border-box;white-space:normal;grid-column:1/-1;justify-self:center}'
++'@media(max-width:860px){.rhero{padding:40px 0 36px!important}.h5mini{padding:28px 0!important}}'
++'.fvsub{position:relative;z-index:3;line-height:1.75;margin:20px auto 26px!important;max-width:30em;padding:0 16px}';
+document.head.appendChild(st);
+if(typeof reveal==='function'){var _r2=reveal;reveal=function(c){_r2(c);var d=document.querySelector('.rv');if(d&amp;&amp;d!==document.body.firstElementChild)document.body.insertBefore(d,document.body.firstChild)}}
+document.addEventListener('click',function(e){if(e.target.closest&amp;&amp;e.target.closest('[data-rvx]')){setTimeout(function(){try{window.scrollTo(0,0)}catch(x){}},0)}},true);
+})();
 /* ---------- CV計測（浅い→深い） ---------- */
 var H5SEEN={};
 function h5watch(){if(!('IntersectionObserver' in window))return;var io=h5watch.io||(h5watch.io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var k=x.target.getAttribute('data-cv');if(!H5SEEN[k]){H5SEEN[k]=1;cv('see_'+k,{type:st.code||'',once:k})}}})},{threshold:.35}));
