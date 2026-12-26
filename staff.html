@@ -2013,7 +2013,8 @@ if(rel)rel.insertAdjacentHTML('afterend',act('mid'));try{h5watch()}catch(x){}try
 +'.fvsub{position:relative;z-index:3;line-height:1.75;margin:16px auto 0!important;max-width:30em;padding:0 16px}';
 document.head.appendChild(st);
 if(typeof reveal==='function'){var _r2=reveal;reveal=function(c){_r2(c);var d=document.querySelector('.rv');if(d&amp;&amp;d!==document.body.firstElementChild)document.body.insertBefore(d,document.body.firstChild)}}
-document.addEventListener('click',function(e){if(e.target.closest&amp;&amp;e.target.closest('[data-rvx]')){setTimeout(function(){try{window.scrollTo(0,0)}catch(x){}},0)}},true);
+var _r3=render;render=function(){_r3();setTimeout(function(){try{if(h5watch.io)document.querySelectorAll('[data-cv^=&quot;sec_&quot;]:not(section)').forEach(function(s){h5watch.io.observe(s)})}catch(x){}},1500)};
+document.addEventListener('click',function(e){if(e.target.closest&amp;&amp;e.target.closest('[data-rvx]')){try{track('rv_go',{once:1})}catch(x){}setTimeout(function(){try{window.scrollTo(0,0)}catch(x){}},0)}},true);
 })();
 /* ---------- CV計測（浅い→深い） ---------- */
 var H5SEEN={};
