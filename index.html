@@ -2057,6 +2057,13 @@ window.addEventListener('message',function(e){var d=e.data;if(got||!d||typeof d.
  var pth='';try{if(c==='zn内')pth=new URL(d.znR).pathname.split('/')[1]||'top'}catch(x){}
  try{track('r_'+(pth||h||'direct').slice(0,18),{once:1,sns:c})}catch(x){}});
 })();
+
+/* ---------- ABテスト：トップ（A=今のキャラの大きさ／B=キャラを小さくして1問目を上へ・スマホ）1/2 ---------- */
+(function(){var H='A';try{H=localStorage.getItem('znABhome');if(H!=='A'&amp;&amp;H!=='B'){H=Math.random()<.5?'A':'B';localStorage.setItem('znABhome',H)}}catch(e){H=Math.random()<.5?'A':'B'}
+if(H==='B')document.documentElement.classList.add('zhB');
+var c=document.createElement('style');c.textContent='@media(max-width:600px){.zhB .fv{padding-top:14px!important}.zhB .fvh{margin-top:10px!important}.zhB .feat{transform:scale(.62);transform-origin:50% 0}}';document.head.appendChild(c);
+var o=render;render=function(){o();try{if(st.view==='home'&amp;&amp;AUD!=='staff')track('ab_home_'+H,{once:1})}catch(x){};try{if(H==='B'){var ft=document.querySelector('.feat');if(ft){ft.style.marginBottom='';var sm=innerWidth<=600;if(sm){var mb=parseFloat(getComputedStyle(ft).marginBottom)||0;ft.style.setProperty('margin-bottom',(mb-ft.offsetHeight*.38+4)+'px','important')}}}}catch(x){}};
+})();
 /* ---------- CV計測（浅い→深い） ---------- */
 var H5SEEN={};
 function h5watch(){if(!('IntersectionObserver' in window))return;var io=h5watch.io||(h5watch.io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var k=x.target.getAttribute('data-cv');if(!H5SEEN[k]){H5SEEN[k]=1;cv('see_'+k,{type:st.code||'',once:k})}}})},{threshold:.35}));
